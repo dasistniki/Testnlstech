@@ -46,13 +46,16 @@ Neuen Client in der App-Liste des Portals (apps.json) eintragen, analog zu `inte
 - Zugriff für das Team freigeben
 
 ### 2. Worker deployen
+**Stand 07.12.2026:** `nls-wlan` ist schon deployt, `wlan.nextlvlstudios.de` verbunden, `SESSION_SECRET` gesetzt
+(zufällig, muss niemand kennen – bleibt bei `wrangler deploy` erhalten). Es fehlt nur `FAS_KEY`:
 ```bash
 cd wlan-portal
 npm install
-npx wrangler secret put SESSION_SECRET   # z. B. openssl rand -base64 48
-npx wrangler secret put FAS_KEY          # z. B. openssl rand -hex 32  → auch in openNDS eintragen
-npx wrangler deploy                       # legt auch die Domain wlan.nextlvlstudios.de an
+openssl rand -hex 32                     # Wert notieren → auch als faskey in openNDS
+npx wrangler secret put FAS_KEY
+npx wrangler deploy                      # nur nötig, wenn sich der Code ändert
 ```
+Ohne `FAS_KEY` zeigt „Gerät freischalten“ „Gleich geht’s los“, außerhalb des WLANs kommt „Diese Seite gibt es nur im Büro.“
 
 ### 3. FRITZ!Box 7490: OpenWrt + openNDS
 1. OpenWrt nach <https://openwrt.org/toh/avm/fritz.box.7490> installieren (auf die NAND-Variante achten,
@@ -88,6 +91,74 @@ config opennds
 > (Doku: <https://opennds.readthedocs.io/en/stable/fas.html>). Falls `fasremotefqdn` allein nicht reicht,
 > zusätzlich `fasremoteip` setzen. Lädt die Login-Seite des Portals Bilder oder Schriften von anderen
 > Adressen, diese ebenfalls in `walledgarden_fqdn_list` aufnehmen.
+
+### 4. Verstecktes WLAN „NLS Intern“ (ohne Anmeldeseite)
+Zweites WLAN auf der 7490 für eigene Geräte (z. B. Team-iPads über Relution, Drucker, Admin): **SSID versteckt**,
+mit Passwort, **nicht** durch openNDS gesperrt, aber ebenfalls vom Familiennetz getrennt.
+
+> Verstecken ist kein Schutz – die SSID ist für Funk-Scanner trotzdem sichtbar. Geschützt wird das Netz durch das
+> Passwort (WPA3/WPA2) und die getrennte Firewall-Zone.
+
+`/etc/config/network` – eigenes Netz:
+```
+config device
+	option type 'bridge'
+	option name 'br-intern'
+
+config interface 'intern'
+	option device 'br-intern'
+	option proto 'static'
+	option ipaddr '10.20.1.1'
+	option netmask '255.255.255.0'
+```
+
+`/etc/config/wireless` – zusätzliches WLAN (Funkmodul prüfen: `uci show wireless | grep band`, 5 GHz bevorzugen):
+```
+config wifi-iface 'nls_intern'
+	option device 'radio1'          # das 5-GHz-Modul
+	option mode 'ap'
+	option network 'intern'
+	option ssid 'NLS Intern'
+	option hidden '1'               # SSID wird nicht ausgestrahlt
+	option encryption 'sae-mixed'   # WPA3 + WPA2 für ältere Geräte
+	option key 'LANGES-PASSWORT'
+```
+
+`/etc/config/dhcp`:
+```
+config dhcp 'intern'
+	option interface 'intern'
+	option start '100'
+	option limit '100'
+	option leasetime '12h'
+```
+
+`/etc/config/firewall` – eigene Zone, Internet ja, Familiennetz nein:
+```
+config zone
+	option name 'intern'
+	list network 'intern'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+
+config forwarding
+	option src 'intern'
+	option dest 'wan'
+
+config rule
+	option name 'Intern-kein-Familiennetz'
+	option src 'intern'
+	option dest 'wan'
+	option dest_ip '192.168.178.0/24'
+	option proto 'all'
+	option target 'REJECT'
+```
+openNDS läuft nur auf `br-lan` (`gatewayinterface`), „NLS Intern“ ist davon nicht betroffen.
+Danach: `service network restart && service firewall restart && wifi reload`.
+
+**Auf Apple-Geräten verbinden:** Einstellungen → WLAN → Andere … → Name „NLS Intern“, Sicherheit WPA3/WPA2.
+Für die Team-iPads am besten als WLAN-Profil über **Relution** verteilen (dort „Verstecktes Netzwerk“ aktivieren).
 
 ### Kabelgeräte (Drucker, fester PC)
 Dauerhaft freigeben, ohne Anmeldung: in `/etc/config/opennds` `list trustedmac 'aa:bb:cc:dd:ee:ff'`.
