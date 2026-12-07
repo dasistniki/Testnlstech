@@ -1,0 +1,24 @@
+# NLS WLAN – Anmeldeseite (FAS) für openNDS auf der FRITZ!Box 7490 im Büro
+name = "nls-wlan"
+main = "src/worker.mjs"
+compatibility_date = "2026-10-01"
+
+routes = [{ pattern = "wlan.nextlvlstudios.de", custom_domain = true }]
+
+[[rules]]
+type = "Data"
+globs = ["**/*.png"]
+
+# Portal direkt über Cloudflare ansprechen (wie bei nls-unterseiten)
+[[services]]
+binding = "PORTAL"
+service = "nls-login"
+
+[vars]
+WLAN_ORIGIN = "https://wlan.nextlvlstudios.de"
+WLAN_NAME = "NLS Büro"
+WLAN_GUELTIG = "8 Stunden"   # nur Anzeige – muss zu sessiontimeout in openNDS passen
+
+# Secrets (nicht hier eintragen):
+#   npx wrangler secret put SESSION_SECRET   → mindestens 32 zufällige Zeichen
+#   npx wrangler secret put FAS_KEY          → derselbe Wert wie faskey in openNDS
