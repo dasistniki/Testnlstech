@@ -119,9 +119,17 @@ ${fas.clientmac ? `<div><span>Geräteadresse</span><b>${esc(fas.clientmac)}</b><
 <a class="btn ghost" href="/auth/logout">Anderes Konto</a></form>
 <p class="small">Mit der Freischaltung akzeptierst du die Hausregeln des NLS-WLANs. Alle Freischaltungen werden mit deinem Namen protokolliert.</p>`),
 
-  /** Seite direkt aufgerufen, ohne dass openNDS ein Gerät geschickt hat */
-  notInWifi: (env) => page('NLS WLAN', `<section>${kicker('NLS WLAN', true)}<h1>Erst ins WLAN.</h1>
-<p class="lead">Verbinde dich mit <b>${esc(NETWORK(env))}</b>. Diese Seite öffnet sich dann von selbst. Falls nicht: Öffne im Browser eine beliebige Seite, z.&nbsp;B. <b>neverssl.com</b>.</p></section>`),
+  /** Seite außerhalb des Büro-WLANs aufgerufen (openNDS hat kein Gerät geschickt) */
+  notInWifi: (env) => page('Nur im Büro-WLAN', `<section>${kicker('Nicht im NLS-WLAN', true)}<h1>Diese Seite gibt es nur im Büro.</h1>
+<p class="lead">Hier schaltest du dein Gerät für das WLAN <b>${esc(NETWORK(env))}</b> frei. Du bist gerade nicht damit verbunden – darum gibt es hier nichts zu tun.</p></section>
+<section class="glass card"><h2>Im Büro?</h2><ul class="rules">
+<li><em>📶</em><span><b>Mit „${esc(NETWORK(env))}“ verbinden.</b> Die Anmeldeseite öffnet sich dann von selbst.</span></li>
+<li><em>🌐</em><span><b>Öffnet sie sich nicht?</b> Im Browser eine beliebige Seite aufrufen, z.&nbsp;B. <b>neverssl.com</b>.</span></li>
+<li><em>👤</em><span><b>Zugang mit NLS Konto.</b> Freigeschaltet wird, wer im NLS Konto Zugriff auf das WLAN hat.</span></li></ul></section>
+<a class="btn ghost" href="https://nextlvlstudios.de/">Zu nextlvlstudios.de</a>`),
+
+  notReady: () => page('Noch nicht bereit', `<section>${kicker('Einrichtung', true)}<h1>Gleich geht’s los.</h1>
+<p class="lead">Das NLS-WLAN wird gerade eingerichtet. Bitte versuche es später noch einmal.</p></section>`, { status: 503 }),
 
   expired: (env) => page('Abgelaufen', `<section>${kicker('Neu starten', true)}<h1>Das hat zu lange gedauert.</h1>
 <p class="lead">Aus Sicherheitsgründen muss die Freischaltung innerhalb von 15 Minuten passieren. Trenne das WLAN kurz und verbinde dich neu – oder öffne <b>neverssl.com</b>.</p></section>`, { status: 400 }),
@@ -163,11 +171,12 @@ export default {
     // openNDS kann das Gerät per http schicken – Anmeldung immer über https
     if (url.protocol === 'http:' && ORIGIN(env).startsWith('https://')) return Response.redirect(ORIGIN(env) + url.pathname + url.search, 302);
 
+    if (url.pathname.startsWith('/auth/') && !env.SESSION_SECRET) return pages.notReady();
     const authRes = await auth.handle(request, env, url, pages);
     if (authRes) return authRes;
     const user = await auth.user(request, env);
 
-    if (url.pathname === '/online') return pages.online(env, user);
+    if (url.pathname === '/online') return user ? pages.online(env, user) : pages.notInWifi(env);
 
     if (url.pathname === '/verbinden') {
       if (request.method !== 'POST') return Response.redirect(ORIGIN(env) + '/', 302);
@@ -175,6 +184,7 @@ export default {
       const fas = held && parseFas(held.f);
       if (!fas) return pages.expired(env);
       if (!user) return pages.signIn(env);
+      if (!env.FAS_KEY) return pages.notReady();
       const tok = await token(fas.hid, env);
       console.log(JSON.stringify({ event: 'wlan_freigabe', user: user.id, name: user.name, clientmac: fas.clientmac, clientip: fas.clientip, gateway: fas.gatewayname, at: new Date().toISOString() }));
       const target = `http://${fas.gatewayaddress}/${fas.authdir || 'opennds_auth'}/?tok=${tok}&redir=${encodeURIComponent(ORIGIN(env) + '/online')}`;
@@ -197,6 +207,6 @@ export default {
       return user ? pages.confirm(env, user, fas) : pages.signIn(env);
     }
 
-    return new Response('Nicht gefunden', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', ...SECURITY } });
+    return Response.redirect(ORIGIN(env) + '/', 302);
   },
 };
