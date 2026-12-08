@@ -70,13 +70,46 @@ main>*:nth-child(2){animation-delay:.08s}main>*:nth-child(3){animation-delay:.18
 .ok circle{fill:none;stroke:var(--ok);stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:draw .7s ease-out .35s forwards}
 .ok path{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s ease-out .95s forwards}
 button.btn{border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s}button.btn:active{transform:scale(.97)}
-/* Hinweis zum Schließen */
-.sheet{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s}
+/* Hinweis zum Schließen – bebilderte Anleitung */
+.sheet{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s}
 .sheet.on{opacity:1;pointer-events:auto}
-.sheet .panel{width:100%;max-width:440px;padding:26px 22px 20px;border-radius:30px;background:var(--bg);border:1px solid var(--border);box-shadow:0 -10px 60px rgba(0,0,0,.25);transform:translateY(40px);transition:transform .45s cubic-bezier(.2,.9,.2,1);text-align:center}
+.sheet .panel{width:100%;max-width:440px;max-height:calc(100dvh - 24px);overflow:auto;padding:22px 20px 18px;border-radius:32px;background:var(--bg);border:1px solid var(--border);box-shadow:0 -10px 60px rgba(0,0,0,.3);transform:translateY(60px);transition:transform .5s cubic-bezier(.2,.9,.2,1);text-align:center}
 .sheet.on .panel{transform:none}
-.sheet .ok{margin:0 auto 12px}.sheet h3{font-family:"Null",sans-serif;font-weight:400;font-size:30px;line-height:1.05;margin-bottom:10px}
-.sheet p{font-size:15.5px;line-height:1.5;color:var(--muted);margin-bottom:6px}.sheet p b{color:var(--text)}.sheet .alt{font-size:13px;color:var(--faint);margin:8px 0 16px}
+.sheet h3{font-family:"Null",sans-serif;font-weight:400;font-size:30px;line-height:1.05;margin:2px 0 14px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--glass-strong);border:1px solid var(--border);margin-bottom:16px}
+.seg button{flex:1;min-height:38px;border:0;border-radius:99px;background:none;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:background .25s,color .25s}
+.seg button[aria-selected=true]{background:var(--brand);color:var(--on-brand)}
+.guide{display:none}.guide.on{display:block;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.stage{position:relative;height:250px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.steps{list-style:none;text-align:left;display:flex;flex-direction:column;gap:10px;margin:0 2px 14px;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--muted)}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--on-brand);font-size:13px;font-weight:800;margin-top:-1px}
+.steps b{color:var(--text)}
+/* gezeichnete Geräte */
+.phone{position:relative;width:150px;height:240px;border-radius:30px;background:#0d0d0d;padding:7px;box-shadow:0 20px 40px rgba(0,0,0,.28),inset 0 0 0 2px #2a2a2a}
+.scr{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#f2f2f7;color:#111;font-family:-apple-system,system-ui,sans-serif}
+.android .phone{border-radius:22px}.android .scr{border-radius:16px;background:#fff}
+.sb{display:flex;justify-content:space-between;align-items:center;height:20px;padding:0 14px;font-size:8.5px;font-weight:700;color:#111}
+.island{position:absolute;top:6px;left:50%;width:44px;height:12px;margin-left:-22px;border-radius:9px;background:#000}
+.cna{position:absolute;inset:26px 0 0;background:#fff;border-radius:12px 12px 0 0;box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 9px;border-bottom:1px solid #e5e5ea;font-size:8.5px}
+.bar .t{font-weight:700;color:#111}.bar .muted{color:#c7c7cc}.bar .blue{color:#0a84ff;font-weight:700}
+.sk{padding:12px 10px;display:flex;flex-direction:column;gap:7px}.sk i{display:block;height:7px;border-radius:4px;background:#ececf0}.sk i.c{width:24px;height:24px;border-radius:50%;border:2.5px solid #30D158;background:none}.sk i.h{height:13px;width:80%;background:#d9d9de}.sk i:nth-child(n+4){width:92%}.sk i:last-child{width:60%}
+.abar{display:flex;align-items:center;gap:8px;height:38px;padding:0 9px;background:#f4f1f8;font-size:8px}
+.abar .x{font-size:13px;font-weight:700;color:#111;width:16px;text-align:center}.abar .tt{flex:1;text-align:left;line-height:1.2}.abar .tt b{display:block;font-size:8.5px}.abar .tt span{color:#666}
+.nav{position:absolute;bottom:0;left:0;right:0;height:22px;display:flex;justify-content:center;align-items:center;gap:26px;font-size:9px;color:#555;background:#fff}
+.win{position:relative;width:260px;height:170px;border-radius:12px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.08);overflow:hidden;color:#111;font-family:-apple-system,system-ui,sans-serif}
+.tabs{display:flex;align-items:flex-end;gap:6px;height:28px;padding:0 8px;background:#e8e6e6}.tabs .dots{display:flex;gap:4px;align-self:center;margin-right:6px}.tabs .dots i{width:7px;height:7px;border-radius:50%;background:#ff5f57}.tabs .dots i+i{background:#febc2e}.tabs .dots i+i+i{background:#28c840}
+.tab{display:flex;align-items:center;gap:8px;height:22px;padding:0 8px;border-radius:7px 7px 0 0;background:#fff;font-size:8.5px;font-weight:600}.tab .cx{font-size:10px;color:#333}
+.url{height:20px;margin:6px 8px;border-radius:6px;background:#f1f1f1;font-size:7.5px;display:flex;align-items:center;padding:0 7px;color:#666}
+/* Markierung + Finger */
+.target{position:relative;z-index:2;display:inline-grid;place-items:center;padding:2px 6px;border-radius:7px;background:rgba(255,159,10,.25);box-shadow:0 0 0 2px #FF9F0A;animation:glow 1.6s ease-in-out infinite}
+.target::after{content:"";position:absolute;inset:-3px;border-radius:9px;border:2px solid #FF9F0A;animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes glow{50%{background:rgba(255,159,10,.45)}}
+.finger{position:absolute;z-index:3;font-size:34px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));animation:tap 1.6s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
+@keyframes tap{0%,100%{transform:translate(10px,16px)}40%{transform:translate(0,0) scale(1)}50%{transform:translate(0,0) scale(.85)}62%{transform:translate(0,0) scale(1)}}
+.sheet .alt{font-size:12.5px;color:var(--faint);margin:2px 0 14px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.ok circle,.ok path{stroke-dashoffset:0}}`;
 
 function html(title, body, accent, status = 200) {
@@ -93,20 +126,49 @@ function html(title, body, accent, status = 200) {
 // Kein Sprung auf fremde Seiten.
 const LOSSURFEN = `<button class="btn" id="go" type="button">Lossurfen</button>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t"><div class="panel">
-<div class="ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
-<h3 id="sheet-t">Alles bereit.</h3><p id="sheet-how"></p><p class="alt">Danach kannst du ganz normal im Browser und in allen Apps surfen.</p>
+<h3 id="sheet-t">So geht’s weiter.</h3>
+<div class="seg" role="tablist"><button role="tab" data-g="ios">iPhone & iPad</button><button role="tab" data-g="android">Android</button><button role="tab" data-g="pc">Computer</button></div>
+
+<div class="guide" id="g-ios">
+ <div class="stage"><div class="phone"><div class="scr"><div class="island"></div><div class="sb"><span>9:41</span><span>📶</span></div>
+  <div class="cna"><div class="bar"><span class="muted">‹</span><span class="t">Gast-WLAN</span><span class="blue target" id="t-ios">Fertig</span></div>
+  <div class="sk"><i class="c"></i><i class="h"></i><i></i><i></i><i></i></div></div></div></div>
+  <span class="finger" id="f-ios">👆</span></div>
+ <ol class="steps"><li><span>Oben rechts im Anmeldefenster auf <b>„Fertig“</b> tippen.</span></li>
+ <li><span>Das Fenster schließt sich – du bist <b>online</b>, auch in allen Apps.</span></li></ol>
+ <p class="alt">Steht dort „Abbrechen“ statt „Fertig“? Kurz warten, bis „Fertig“ erscheint. In Safari geöffnet? Dann einfach den Tab schließen.</p>
+</div>
+
+<div class="guide android" id="g-android">
+ <div class="stage"><div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▾ ▮</span></div>
+  <div class="abar"><span class="x target" id="t-android">✕</span><span class="tt"><b>Gast-WLAN</b><span>Bei Netzwerk anmelden</span></span><span>⋮</span></div>
+  <div class="sk"><i class="c"></i><i class="h"></i><i></i><i></i><i></i></div>
+  <div class="nav"><span>◁</span><span>○</span><span>▢</span></div></div></div>
+  <span class="finger" id="f-android">👆</span></div>
+ <ol class="steps"><li><span>Oben links auf <b>✕</b> tippen – oder unten auf <b>◁ Zurück</b> bzw. vom Rand wischen.</span></li>
+ <li><span>Fertig – du bist <b>online</b>, auch in allen Apps.</span></li></ol>
+ <p class="alt">Fragt Android „Mit diesem Netzwerk verbunden bleiben?“, tippe auf <b>Ja</b>.</p>
+</div>
+
+<div class="guide" id="g-pc">
+ <div class="stage"><div class="win"><div class="tabs"><span class="dots"><i></i><i></i><i></i></span><span class="tab">Gast-WLAN <span class="cx target" id="t-pc">✕</span></span></div>
+  <div class="url">gast.nextlvlstudios.de</div><div class="sk"><i class="c"></i><i class="h"></i><i></i><i></i></div></div>
+  <span class="finger" id="f-pc">👆</span></div>
+ <ol class="steps"><li><span>Den <b>Tab schließen</b> – mit dem ✕ oder <b>Strg + W</b> (Mac: <b>⌘ + W</b>).</span></li>
+ <li><span>Am Mac im Anmeldefenster: oben rechts auf <b>„Fertig“</b> klicken.</span></li></ol>
+</div>
+
 <button class="btn" id="sheet-ok" type="button">Verstanden</button></div></div>
-<script>(()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mac=/Macintosh/.test(ua)&&!ios,android=/Android/.test(ua),
-mini=(ios||mac)&&!ua.includes('Safari/');
-const how=mini?(mac?'Klicke oben rechts auf <b>„Fertig“</b> – das Fenster schließt sich.':'Tippe oben rechts auf <b>„Fertig“</b> – das Fenster schließt sich.')
-:ios?'Wechsle einfach in eine andere App oder schließe diesen Tab über das <b>Tab-Symbol</b> unten.'
-:android?'Tippe oben auf <b>✕</b> oder auf <b>Zurück</b> – oder wische diese Seite einfach weg.'
-:'Schließe einfach diesen <b>Tab</b> oder dieses <b>Fenster</b> (z. B. mit <b>Strg + W</b> bzw. <b>⌘ + W</b>).';
-const sheet=document.getElementById('sheet');document.getElementById('sheet-how').innerHTML=how;
-const show=()=>{sheet.classList.add('on');document.getElementById('sheet-ok').focus()},hide=()=>sheet.classList.remove('on');
+<script>(()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+const sheet=document.getElementById('sheet'),tabs=[...sheet.querySelectorAll('.seg button')];
+const place=(g)=>{const t=document.getElementById('t-'+g),f=document.getElementById('f-'+g);if(!t||!f)return;const st=f.parentElement.getBoundingClientRect(),r=t.getBoundingClientRect();
+f.style.left=(r.left-st.left+r.width/2-9)+'px';f.style.top=(r.top-st.top+r.height/2-4)+'px'};
+const pick=(g)=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.g===g));sheet.querySelectorAll('.guide').forEach(x=>x.classList.toggle('on',x.id==='g-'+g));requestAnimationFrame(()=>place(g))};
+tabs.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.g)));
+const show=()=>{sheet.classList.add('on');pick(ios?'ios':android?'android':'pc');document.getElementById('sheet-ok').focus({preventScroll:true})},hide=()=>sheet.classList.remove('on');
 document.getElementById('go').addEventListener('click',()=>{try{window.close()}catch(e){}setTimeout(()=>{if(!document.hidden)show()},350)});
 document.getElementById('sheet-ok').addEventListener('click',hide);sheet.addEventListener('click',e=>{if(e.target===sheet)hide()});
-addEventListener('keydown',e=>{if(e.key==='Escape')hide()});})();</script>`;
+addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('resize',()=>{const s=tabs.find(b=>b.getAttribute('aria-selected')==='true');if(s)place(s.dataset.g)});})();</script>`;
 
 const initials = (k) => esc(k.kuerzel || k.name.replace(/^(Familie|Fam\.)\s+/i, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase());
 
