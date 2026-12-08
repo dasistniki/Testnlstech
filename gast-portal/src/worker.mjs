@@ -364,14 +364,48 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",syste
 </body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', ...SECURITY } });
 }
 
+// ───────────── Kunden aus dem NLS-Portal ─────────────
+// Im Portal (Verwaltung › Inhalte › Gast-WLAN) angelegte Seiten kommen über GET /api/web/gast/<schlüssel>.
+// Fest eingetragene Kunden in kunden.mjs haben Vorrang und dienen als Rückfallebene, falls das Portal nicht antwortet.
+const PORTAL = 'https://login.nextlvlstudios.de';
+const portalCache = new Map();
+const str = (v, n) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : undefined);
+function kundeAusPortal(d) {
+  if (!d || typeof d !== 'object' || !str(d.name, 80)) return null;
+  const liste = (a, f, n) => (Array.isArray(a) ? a.slice(0, n).map(f).filter(Boolean) : undefined);
+  return {
+    typ: d.typ === 'unternehmen' ? 'unternehmen' : 'privat', name: str(d.name, 80), ort: str(d.ort, 60), wlan: str(d.wlan, 40),
+    gruss: str(d.gruss, 300), akzent: safeColor(d.akzent) || undefined, kuerzel: str(d.kuerzel, 3),
+    lat: typeof d.lat === 'number' ? d.lat : undefined, lon: typeof d.lon === 'number' ? d.lon : undefined,
+    infos: liste(d.infos, (i) => (str(i?.label, 40) && str(i?.wert, 60) ? { label: str(i.label, 40), wert: str(i.wert, 60) } : null), 6),
+    links: liste(d.links, (l) => (str(l?.titel, 30) && /^https:\/\//.test(l?.url || '') ? { titel: str(l.titel, 30), url: l.url.slice(0, 300), icon: str(l.icon, 4) } : null), 6),
+    kontakt: d.kontakt && str(d.kontakt.text, 300) ? { titel: str(d.kontakt.titel, 40), text: str(d.kontakt.text, 300) } : undefined,
+  };
+}
+async function kundeLaden(slug, env) {
+  if (!slug || !/^[a-z0-9-]{3,60}$/.test(slug)) return null;
+  if (Object.hasOwn(KUNDEN, slug)) return KUNDEN[slug];
+  const hit = portalCache.get(slug);
+  if (hit && Date.now() - hit.at < 60_000) return hit.kunde;
+  let kunde = hit?.kunde ?? null;
+  try {
+    const url = `${env.PORTAL_URL || PORTAL}/api/web/gast/${slug}`;
+    const r = env.PORTAL ? await env.PORTAL.fetch(new Request(url)) : await fetch(url, { cf: { cacheTtl: 60 } });
+    if (r.status === 404) kunde = null;
+    else if (r.ok) kunde = kundeAusPortal(await r.json());
+  } catch { /* letzter Stand bleibt */ }
+  portalCache.set(slug, { at: Date.now(), kunde });
+  return kunde;
+}
+
 export default {
-  async fetch(request) {
+  async fetch(request, env = {}) {
     const url = new URL(request.url);
     if (url.pathname === '/assets/null.otf') return new Response(FONT, { headers: { 'content-type': 'font/otf', 'cache-control': 'public, max-age=31536000, immutable' } });
     if (url.pathname === '/assets/logo.png') return new Response(logo, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' } });
 
     const [slug, sub] = url.pathname.replace(/^\/+|\/+$/g, '').toLowerCase().split('/');
-    const kunde = slug && Object.hasOwn(KUNDEN, slug) ? KUNDEN[slug] : null;
+    const kunde = slug === 'live' ? null : await kundeLaden(slug, env);
     if (slug === 'live' && !sub) return liveDaten(null);
     if (kunde && sub === 'live') return liveDaten(kunde);
     if (kunde && sub === 'vorschaltbild') return vorschaltbild(kunde);

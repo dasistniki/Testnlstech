@@ -8,3 +8,8 @@ routes = [{ pattern = "gast.nextlvlstudios.de", custom_domain = true }]
 [[rules]]
 type = "Data"
 globs = ["**/*.png"]
+
+# Kunden aus dem NLS-Portal (Verwaltung › Inhalte › Gast-WLAN) – GET /api/web/gast/<schlüssel>
+[[services]]
+binding = "PORTAL"
+service = "nls-login"
