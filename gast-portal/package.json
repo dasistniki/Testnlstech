@@ -1,0 +1,14 @@
+{
+  "name": "nls-gast",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "bild": "node tools/vorschaltbild.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1",
+    "wrangler": "^4"
+  }
+}

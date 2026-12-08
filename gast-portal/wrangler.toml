@@ -1,0 +1,10 @@
+# Gast-WLAN by NLS – Willkommensseite nach der FRITZ!Box-Vorschaltseite
+name = "nls-gast"
+main = "src/worker.mjs"
+compatibility_date = "2026-10-01"
+
+routes = [{ pattern = "gast.nextlvlstudios.de", custom_domain = true }]
+
+[[rules]]
+type = "Data"
+globs = ["**/*.png"]
