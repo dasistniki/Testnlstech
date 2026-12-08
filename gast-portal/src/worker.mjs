@@ -74,7 +74,7 @@ function kundenSeite(k) {
     : 'Schön, dass du da bist! Du bist jetzt mit dem Gast-WLAN verbunden.');
   const infos = [{ label: 'Netzwerk', wert: k.wlan }, ...(k.infos || [])];
   return html(`Gast-WLAN · ${k.name}`, `
-<div class="top"><div class="mono">${initials(k)}</div><div class="who">${esc(k.name)}<small>${k.typ === 'unternehmen' ? 'Gast-WLAN' : 'WLAN für Gäste'}</small></div></div>
+<div class="top"><div class="mono">${initials(k)}</div><div class="who">${esc(k.name)}<small>${k.typ === 'unternehmen' ? 'Gast-WLAN' : 'WLAN für Gäste'}${k.ort ? ` · ${esc(k.ort)}` : ''}</small></div></div>
 <section><span class="kicker"><i></i>Verbunden mit ${esc(k.wlan)}</span><h1>Du bist online.</h1><p class="lead">${esc(gruss)}</p></section>
 <section class="glass card"><h2>Gut zu wissen</h2><div class="rows">${infos.map((i) => `<div><span>${esc(i.label)}</span><b>${esc(i.wert)}</b></div>`).join('')}</div></section>
 <section class="glass card"><h2>${k.typ === 'unternehmen' ? 'Hausregeln' : 'Kurz & wichtig'}</h2><ul class="rules">${regeln.map((r) => `<li><em>${esc(r.icon)}</em><span><b>${esc(r.titel)}</b> ${esc(r.text)}</span></li>`).join('')}</ul></section>

@@ -17,8 +17,17 @@
 //   links      optional: Kacheln [{ titel, url, icon }]
 //   akzent     optional: Akzentfarbe (Hex), z. B. Firmenfarbe – Standard ist das NLS-Schwarz/Creme
 //   kuerzel    optional: 1–3 Zeichen im Logo-Kreis (sonst aus dem Namen)
+//   ort        optional: Ort, erscheint unter dem Namen
 
 export const KUNDEN = {
+  'heidekrueger-steinloge-zubq': {
+    typ: 'privat',
+    name: 'Jürgen Heidekrüger',
+    ort: 'Steinloge',
+    wlan: 'Heidekrüger Gäste',
+    gruss: 'Schön, dass du da bist! Das WLAN gehört dir – fühl dich wie zu Hause.',
+  },
+
   // Beispiele zum Vorzeigen – vor dem Livegang durch echte Kunden ersetzen oder stehen lassen
   'beispiel-familie': {
     typ: 'privat',
