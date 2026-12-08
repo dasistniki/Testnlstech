@@ -110,16 +110,86 @@ button.btn{border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;t
 .finger{position:absolute;z-index:3;font-size:34px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));animation:tap 1.6s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
 @keyframes tap{0%,100%{transform:translate(10px,16px)}40%{transform:translate(0,0) scale(1)}50%{transform:translate(0,0) scale(.85)}62%{transform:translate(0,0) scale(1)}}
 .sheet .alt{font-size:12.5px;color:var(--faint);margin:2px 0 14px;line-height:1.5}
-@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.ok circle,.ok path{stroke-dashoffset:0}}`;
+/* ───── Intro / Ladebildschirm ───── */
+.js:not(.go) main{visibility:hidden}.js:not(.go) main *,.js:not(.go) main{animation-play-state:paused!important}
+.splash{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 40%,#2a2524 0%,#171616 55%,#0b0a0a 100%);color:#FEF8F8;
+clip-path:circle(150% at 50% 42%);transition:clip-path 1s cubic-bezier(.7,0,.15,1),opacity .35s .75s}
+.splash.out{clip-path:circle(0% at var(--cx,50%) var(--cy,42%));opacity:0}
+.sp{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .9s cubic-bezier(.7,0,.2,1),filter .9s}
+.splash.out .sp{transform:translate(var(--tx,0),var(--ty,0)) scale(.25);filter:blur(6px)}
+.sp{transition:transform 1s cubic-bezier(.7,0,.15,1),filter 1s}
+.sp-stage{position:relative;width:200px;height:200px;display:grid;place-items:center;margin-bottom:26px}
+.sp-ring{position:absolute;inset:40px;border-radius:50%;border:1.5px solid rgba(254,248,248,.35);animation:spring 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.sp-ring:nth-child(2){animation-delay:.8s}.sp-ring:nth-child(3){animation-delay:1.6s}
+@keyframes spring{0%{transform:scale(.6);opacity:0}15%{opacity:1}100%{transform:scale(2.1);opacity:0}}
+.sp-glow{position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle,${accent || '#A08670'}66,transparent 65%);filter:blur(18px);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.2);opacity:.6}}
+.sp-mono{position:relative;width:112px;height:112px;border-radius:32px;display:grid;place-items:center;background:${accent || '#FEF8F8'};color:${accent ? '#fff' : '#171616'};font-family:"Null",sans-serif;font-size:50px;
+box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4);animation:monoin 1s cubic-bezier(.2,1.6,.35,1) .1s both}
+.sp-mono img{width:100%;height:100%;border-radius:inherit}
+@keyframes monoin{from{transform:scale(.2) rotate(-18deg);opacity:0}}
+.sp-wifi{position:absolute;top:-6px;right:-14px;width:54px;height:42px;fill:none;stroke:#30D158;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(48,209,88,.7))}
+.sp-wifi .w{opacity:.15;animation:wave 1.2s ease-in-out infinite}.sp-wifi .w2{animation-delay:.2s}.sp-wifi .w3{animation-delay:.4s}.sp-wifi circle{fill:#30D158;stroke:none}
+@keyframes wave{0%,100%{opacity:.15}40%,60%{opacity:1}}
+.sp-name{font-family:"Null",sans-serif;font-size:30px;line-height:1.05;max-width:300px;animation:rise .8s cubic-bezier(.2,.8,.2,1) .35s both}
+.sp-sub{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(254,248,248,.55);margin-top:10px;animation:rise .8s cubic-bezier(.2,.8,.2,1) .5s both}
+.sp-status{position:relative;height:22px;margin-top:26px;font-size:15px;font-weight:700;width:220px}
+.sp-status span{position:absolute;inset:0;transition:opacity .4s,transform .4s}.sp-status .s2{opacity:0;transform:translateY(10px);color:#30D158}
+.splash.done .s1{opacity:0;transform:translateY(-10px)}.splash.done .s2{opacity:1;transform:none}
+.sp-bar{width:180px;height:4px;border-radius:9px;background:rgba(254,248,248,.14);margin-top:12px;overflow:hidden}
+.sp-bar span{display:block;height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,#A08670,#FEF8F8,#30D158);transform-origin:left;animation:load 1.5s cubic-bezier(.6,0,.2,1) .2s both}
+@keyframes load{from{transform:scaleX(0)}}
+.sp-skip{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:rgba(254,248,248,.4);animation:rise .6s 1s both}
+/* ───── Seite: epischer Auftritt ───── */
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .w>span{display:inline-block;animation:wordup .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.25s + var(--i) * .09s)}
+@keyframes wordup{from{transform:translateY(110%) rotate(6deg);opacity:0}}
+.glass.card{transform-origin:50% 0;animation:tilt .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tilt{from{opacity:0;transform:perspective(800px) rotateX(-22deg) translateY(30px) scale(.96);filter:blur(4px)}}
+main>*:nth-child(3).glass{animation-delay:.55s}main>*:nth-child(4).glass{animation-delay:.7s}main>*:nth-child(5).glass{animation-delay:.85s}main>*:nth-child(6).glass{animation-delay:1s}
+.mono{animation:monoin .9s cubic-bezier(.2,1.6,.35,1) both}
+#go{position:relative;overflow:hidden;animation:rise .75s cubic-bezier(.2,.8,.2,1) 1s both}
+#go::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out 2s infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+.ok{animation:pop .7s cubic-bezier(.2,1.6,.35,1) .1s both}.ok circle{animation-delay:.2s}.ok path{animation-delay:.75s}
+#fx{position:fixed;inset:0;z-index:5;pointer-events:none}
+.blob{transition:transform 1.2s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ok circle,.ok path{stroke-dashoffset:0}.splash{display:none}}`;
 
-function html(title, body, accent, status = 200) {
+const words = (t) => esc(t).split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
+
+function html(title, body, accent, status = 200, intro = null) {
   return new Response(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FEF8F8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171616" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" href="/assets/logo.png"><style>${CSS(accent)}</style></head>
-<body><div class="blob b1"></div><div class="blob b2"></div><main>${body}
+<link rel="icon" type="image/png" href="/assets/logo.png"><style>${CSS(accent)}</style>
+<script>document.documentElement.classList.add('js')</script></head>
+<body><div class="blob b1"></div><div class="blob b2"></div>
+${intro ? `<div class="splash" id="splash" aria-hidden="true"><div class="sp">
+<div class="sp-stage"><i class="sp-ring"></i><i class="sp-ring"></i><i class="sp-ring"></i><i class="sp-glow"></i>
+<div class="sp-mono">${intro.mono}<svg class="sp-wifi" viewBox="0 0 54 42"><path class="w w3" d="M4 16a33 33 0 0 1 46 0"/><path class="w w2" d="M12 25a21 21 0 0 1 30 0"/><path class="w" d="M20 33a9 9 0 0 1 14 0"/><circle cx="27" cy="38" r="3.5"/></svg></div></div>
+<div class="sp-name">${esc(intro.name)}</div><div class="sp-sub">Gast-WLAN</div>
+<div class="sp-status"><span class="s1">Verbinde …</span><span class="s2">✓ Verbunden</span></div><div class="sp-bar"><span></span></div>
+</div><div class="sp-skip">Tippen zum Überspringen</div></div>` : ''}
+<canvas id="fx"></canvas>
+<main>${body}
 <a class="by" href="https://nextlvlstudios.de/" target="_blank" rel="noopener"><img src="/assets/logo.png" alt=""><span>Gast-WLAN eingerichtet von <b>Next Level Studios</b></span></a>
-</main></body></html>`, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', ...SECURITY } });
+</main>
+<script>(()=>{const H=document.documentElement,sp=document.getElementById('splash'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const burst=()=>{if(calm)return;const ok=document.querySelector('.hero .ok');if(!ok)return;const c=document.getElementById('fx'),x=c.getContext('2d'),d=devicePixelRatio||1;
+c.width=innerWidth*d;c.height=innerHeight*d;x.scale(d,d);const r=ok.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+const col=['#30D158','#A08670','#FEF8F8','#6B5B4D','#FF9F0A',getComputedStyle(H).getPropertyValue('--accent').trim()||'#171616'];
+const P=Array.from({length:90},()=>{const a=Math.random()*Math.PI*2,v=3+Math.random()*7;return{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,s:2+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[Math.random()*col.length|0],q:Math.random()<.5}});
+const t0=performance.now();(function f(t){const k=(t-t0)/1600;x.clearRect(0,0,innerWidth,innerHeight);for(const p of P){p.vx*=.97;p.vy=p.vy*.97+.16;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+x.save();x.globalAlpha=Math.max(0,1-k);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.q)x.fillRect(-p.s,-p.s/2,p.s*2,p.s);else{x.beginPath();x.arc(0,0,p.s/1.4,0,7);x.fill()}x.restore()}
+if(k<1)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0)};
+const go=()=>{if(H.classList.contains('go'))return;H.classList.add('go');setTimeout(burst,900)};
+if(!sp||calm||sessionStorage.getItem('nls-gast-intro')){sp&&sp.remove();go();return}
+sessionStorage.setItem('nls-gast-intro','1');let done=false;
+const end=()=>{if(done)return;done=true;sp.classList.add('done');setTimeout(()=>{const m=document.querySelector('.top .mono,.top img'),r=m.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,c=sp.querySelector('.sp-mono').getBoundingClientRect();sp.style.setProperty('--cx',cx+'px');sp.style.setProperty('--cy',cy+'px');sp.style.setProperty('--tx',(cx-c.left-c.width/2)+'px');sp.style.setProperty('--ty',(cy-c.top-c.height/2)+'px');requestAnimationFrame(()=>{sp.classList.add('out');setTimeout(go,350);setTimeout(()=>sp.remove(),1200)})},450)};
+setTimeout(end,1900);sp.addEventListener('click',end);
+addEventListener('pointermove',e=>{if(calm)return;const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;document.querySelector('.b1').style.translate=(dx*40)+'px '+(dy*40)+'px';document.querySelector('.b2').style.translate=(-dx*40)+'px '+(-dy*40)+'px'});
+})();</script></body></html>`, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', ...SECURITY } });
 }
 
 // „Lossurfen“: Fenster schließen, wenn der Browser es erlaubt – sonst zeigen, wie man es schließt.
@@ -181,20 +251,20 @@ function kundenSeite(k) {
   const infos = [...(k.wlan ? [{ label: 'Netzwerk', wert: k.wlan }] : []), ...(k.infos || [])];
   return html(`Gast-WLAN · ${k.name}`, `
 <div class="top"><div class="mono">${initials(k)}</div><div class="who">${esc(k.name)}<small>${k.typ === 'unternehmen' ? 'Gast-WLAN' : 'WLAN für Gäste'}${k.ort ? ` · ${esc(k.ort)}` : ''}</small></div></div>
-<section class="hero"><div class="ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><span class="kicker"><i></i>${k.wlan ? `Verbunden mit ${esc(k.wlan)}` : 'Mit dem Gast-WLAN verbunden'}</span><h1>Du bist online.</h1><p class="lead">${esc(gruss)}</p></section>
+<section class="hero"><div class="ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><span class="kicker"><i></i>${k.wlan ? `Verbunden mit ${esc(k.wlan)}` : 'Mit dem Gast-WLAN verbunden'}</span><h1>${words('Du bist online.')}</h1><p class="lead">${esc(gruss)}</p></section>
 ${infos.length ? `<section class="glass card"><h2>Gut zu wissen</h2><div class="rows">${infos.map((i) => `<div><span>${esc(i.label)}</span><b>${esc(i.wert)}</b></div>`).join('')}</div></section>` : ''}
 <section class="glass card"><h2>${k.typ === 'unternehmen' ? 'Hausregeln' : 'Kurz & wichtig'}</h2><ul class="rules">${regeln.map((r) => `<li><em>${esc(r.icon)}</em><span><b>${esc(r.titel)}</b> ${esc(r.text)}</span></li>`).join('')}</ul></section>
 ${k.links?.length ? `<section class="glass card"><h2>Für dich</h2><div class="tiles">${k.links.slice(0, 6).map((l) => `<a class="tile" href="${esc(safeUrl(l.url))}"><span>${esc(l.icon || '🔗')}</span>${esc(l.titel)}</a>`).join('')}</div></section>` : ''}
 ${k.kontakt ? `<section class="glass card contact"><h2>${esc(k.kontakt.titel || 'Fragen?')}</h2><p>${esc(k.kontakt.text)}</p></section>` : ''}
-${LOSSURFEN}`, accent);
+${LOSSURFEN}`, accent, 200, { mono: initials(k), name: k.name });
 }
 
 function neutraleSeite() {
   return html('Gast-WLAN', `
 <div class="top"><img src="/assets/logo.png" alt="" style="width:52px;height:52px;border-radius:16px"><div class="who">Gast-WLAN<small>by Next Level Studios</small></div></div>
-<section class="hero"><div class="ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><span class="kicker"><i></i>Verbunden</span><h1>Du bist online.</h1><p class="lead">Du hast die Nutzungsbedingungen bestätigt und kannst jetzt lossurfen. Viel Spaß!</p></section>
+<section class="hero"><div class="ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><span class="kicker"><i></i>Verbunden</span><h1>${words('Du bist online.')}</h1><p class="lead">Du hast die Nutzungsbedingungen bestätigt und kannst jetzt lossurfen. Viel Spaß!</p></section>
 <section class="glass card"><h2>Kurz & wichtig</h2><ul class="rules">${REGELN.privat.slice(1).map((r) => `<li><em>${r.icon}</em><span><b>${r.titel}</b> ${r.text}</span></li>`).join('')}</ul></section>
-${LOSSURFEN}`);
+${LOSSURFEN}`, null, 200, { mono: '<img src="/assets/logo.png" alt="">', name: 'Gast-WLAN' });
 }
 
 /** Bild für die FRITZ!-Vorschaltseite – feste Größe, wird per Screenshot zum PNG */
