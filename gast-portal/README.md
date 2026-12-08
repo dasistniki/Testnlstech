@@ -24,24 +24,47 @@ https://gast.nextlvlstudios.de/<kunde>  ← „Du bist online.“ im NLS-Design
 4. Seite prüfen: `https://gast.nextlvlstudios.de/mueller-7f3k`
 
 ## FRITZ!Box beim Kunden einrichten
-Unter **WLAN → Gastzugang** (Menünamen je nach FRITZ!OS-Version leicht anders):
-1. **Gastzugang aktivieren**, Name des Gast-WLANs = Feld `wlan` in `kunden.mjs`, WPA2/WPA3 mit Passwort.
-2. **„Gastgeräte dürfen untereinander kommunizieren“** aus, **„Nur Surfen und Mailen erlauben“** nach Wunsch.
-3. **Vorschaltseite anzeigen** einschalten:
-   - **Bild:** das erzeugte `vorschaltbild-<kunde>.jpg` hochladen
-   - **Text:** z. B. „Willkommen! Bitte bestätige die Nutzungsbedingungen, dann bist du sofort online.“
-   - **Nutzungsbedingungen** müssen akzeptiert werden (Text des Kunden oder unsere Vorlage unten)
-   - **Nach Bestätigung weiterleiten auf:** `https://gast.nextlvlstudios.de/<kunde>`
-4. Optional: **Zeitbegrenzung** des Gastzugangs setzen und im Kunden-Eintrag als `infos` anzeigen
-   („Zugang gültig: heute bis 20:00 Uhr“).
-5. **QR-Code** für den Gastzugang aus der FRITZ!Box drucken (Infoblatt) – Gäste scannen, verbinden, landen
-   auf der Vorschaltseite.
-6. Testen mit dem iPhone: verbinden → Vorschaltseite mit Bild → bestätigen → NLS-Willkommensseite.
+Menünamen wie in der **FRITZ!Box 7530 AX** (aktuelles FRITZ!OS); bei anderen Modellen gleich oder sehr ähnlich.
 
-### Vorlage Nutzungsbedingungen (kurz)
-> Der Gastzugang wird kostenlos und ohne Gewähr bereitgestellt. Bitte nutze ihn nur für rechtmäßige Zwecke –
-> insbesondere kein Filesharing urheberrechtlich geschützter Inhalte. Der Zugang ist vom übrigen Netzwerk getrennt
+**WLAN → Gastzugang**
+
+1. **Gastzugang aktiv** einschalten und die Art wählen:
+   - **privater WLAN-Gastzugang** – für **Haushalte** (Freunde, Familie): mit WLAN-Netzwerkschlüssel.
+   - **öffentlicher WLAN-Hotspot** – für **Laden, Café, Praxis, Empfang**: ohne Schlüssel, offen für alle
+     (kompatible Geräte verschlüsseln trotzdem per OWE). Hier ist die Vorschaltseite besonders wichtig.
+2. **WLAN-Zugang für Gastzugang/Hotspot**
+   - **Name des WLAN-Gastzugangs (SSID)** = Feld `wlan` in `kunden.mjs` (exakt gleich schreiben)
+   - **Verschlüsselung:** WPA2 + WPA3 · **WLAN-Netzwerkschlüssel:** mind. 12 Zeichen (nur beim privaten Gastzugang)
+3. **Weitere Einstellungen**
+   - ☑ **Vorschaltseite anzeigen**
+   - ☑ **Anmeldung am Gastzugang/Hotspot nur nach Zustimmung zu den Nutzungsbedingungen gestatten**
+   - **Bild hinzufügen:** `vorschaltbild-<kunde>.jpg` (aus `npm run bild -- <kunde>`)
+   - **Text hinzufügen:** Begrüßung + Nutzungsbedingungen (Vorlage unten)
+   - ☑ **Nach der Anmeldung am Gastzugang/Hotspot die WLAN-Gäste auf die folgende Webseite leiten** →
+     **Webseite:** `https://gast.nextlvlstudios.de/<kunde>`
+   - **automatisch deaktivieren nach** – für Haushalte meist aus; für Firmen/Hotspots nach Bedarf
+     (dann in `kunden.mjs` als `infos` „Zugang gültig“ eintragen)
+   - ☐ **WLAN-Geräte dürfen untereinander kommunizieren** – **aus** (Gäste sehen sich nicht gegenseitig)
+   - **Internetanwendungen beschränken** (nur Surfen und Mailen) – für Hotspots empfohlen, für Haushalte meist aus
+4. **Übernehmen**
+5. Optional:
+   - **Infoblatt drucken** (mit QR-Code) und für Gäste auslegen
+   - **Internet → Filter → Kindersicherung → Zugangsprofil „Gast“:** Zeiten oder Seiten sperren
+   - **Internet → Filter → Priorisierung:** Bandbreite für den Gastzugang begrenzen (z. B. bei schwachem Anschluss)
+     – dann in `kunden.mjs` als `infos` „Geschwindigkeit“ eintragen
+6. **Testen mit dem Handy:** Gast-WLAN wählen → Vorschaltseite mit Bild und Text → zustimmen →
+   NLS-Seite „Du bist online.“ erscheint.
+
+### Vorlage für „Text hinzufügen“
+**Haushalt:**
+> Willkommen! Schön, dass du da bist. Bitte nutze das WLAN nur für rechtmäßige Zwecke – kein Filesharing
+> urheberrechtlich geschützter Inhalte. Der Gastzugang ist vom Heimnetz getrennt, wird ohne Gewähr bereitgestellt
 > und kann jederzeit beendet werden.
+
+**Unternehmen / Hotspot:**
+> Willkommen bei <Firma>! Unser Gast-WLAN steht dir kostenlos und ohne Gewähr zur Verfügung. Bitte nutze es nur
+> für rechtmäßige Zwecke, insbesondere kein Filesharing urheberrechtlich geschützter Inhalte. Das Gast-WLAN ist
+> vom Firmennetz getrennt; der Zugang kann jederzeit beendet werden. Mit der Zustimmung akzeptierst du diese Bedingungen.
 
 (Für Unternehmen ggf. vom Kunden oder dessen Rechtsberatung prüfen lassen.)
 
