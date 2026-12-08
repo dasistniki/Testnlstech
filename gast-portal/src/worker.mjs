@@ -173,7 +173,7 @@ ${intro ? `<div class="splash" id="splash" aria-hidden="true"><div class="sp"><d
 <a class="by" href="https://nextlvlstudios.de/" target="_blank" rel="noopener"><img src="/assets/logo.png" alt=""><span>Gast-WLAN eingerichtet von <b>Next Level Studios</b></span></a>
 </main>
 <script>(()=>{const H=document.documentElement,sp=document.getElementById('splash'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,go=()=>H.classList.add('go');
-if(!sp||calm||sessionStorage.getItem('nls-gast-intro')){sp&&sp.remove();go()}else{sessionStorage.setItem('nls-gast-intro','1');setTimeout(()=>{sp.classList.add('out');go();setTimeout(()=>sp.remove(),700)},1000)}
+if(!sp||calm){sp&&sp.remove();go()}else{setTimeout(()=>{sp.classList.add('out');go();setTimeout(()=>sp.remove(),700)},1200)}
 const dev=document.getElementById('dev');if(dev&&navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){navigator.userAgentData.getHighEntropyValues(['model']).then(v=>{if(v.model)dev.textContent=v.model}).catch(()=>{})}
 const ck=document.getElementById('clock'),dt=document.getElementById('date');
 const tick=()=>{if(!ck)return;const n=new Date(),o={timeZone:'Europe/Berlin'};const t=n.toLocaleTimeString('de-DE',{...o,hour:'2-digit',minute:'2-digit'}),sec=n.toLocaleTimeString('de-DE',{...o,second:'2-digit'}).padStart(2,'0');
