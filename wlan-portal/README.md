@@ -160,6 +160,13 @@ Danach: `service network restart && service firewall restart && wifi reload`.
 **Auf Apple-Geräten verbinden:** Einstellungen → WLAN → Andere … → Name „NLS Intern“, Sicherheit WPA3/WPA2.
 Für die Team-iPads am besten als WLAN-Profil über **Relution** verteilen (dort „Verstecktes Netzwerk“ aktivieren).
 
+### Vorschau-Link
+Mit dem geheimen Pfad (Secret `PREVIEW_PATH`) lassen sich alle Seiten außerhalb des Büro-WLANs durchklicken:
+`https://wlan.nextlvlstudios.de/<PREVIEW_PATH>` setzt ein Vorschau-Cookie (30 Tage). Dann erscheint zusätzlich
+„Vorschau: ohne Anmeldung weiter“; „Gerät freischalten“ springt direkt zu „Du bist online.“ – es wird **nie** ein Gerät
+bei openNDS freigeschaltet. Beenden: `/vorschau-beenden`. Ändern/abschalten: `npx wrangler secret put PREVIEW_PATH`
+bzw. `npx wrangler secret delete PREVIEW_PATH`.
+
 ### Kabelgeräte (Drucker, fester PC)
 Dauerhaft freigeben, ohne Anmeldung: in `/etc/config/opennds` `list trustedmac 'aa:bb:cc:dd:ee:ff'`.
 

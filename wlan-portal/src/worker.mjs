@@ -18,6 +18,13 @@ import logo from './assets/logo-180.png';
 const ORIGIN = (env) => (env.WLAN_ORIGIN || 'https://wlan.nextlvlstudios.de').replace(/\/$/, '');
 const auth = createAuth({ clientId: 'wlan', cookie: 'nls_wlan', origin: ORIGIN });
 const FAS_COOKIE = 'nls_wlan_fas';
+// Vorschau: geheimer Pfad (Secret PREVIEW_PATH) setzt ein Cookie – damit lassen sich alle Seiten außerhalb
+// des Büro-WLANs durchklicken. Es wird dabei nie ein Gerät bei openNDS freigeschaltet.
+const PREVIEW_COOKIE = 'nls_wlan_vorschau';
+const PREVIEW_TTL = 30 * 24 * 3600;
+const DEMO_FAS = { clientmac: 'Vorschau', gatewayname: 'Vorschau' };
+const DEMO_USER = { id: 'vorschau', name: 'Vorschau', firstName: 'Vorschau' };
+const previewNote = '<p class="small">Vorschau – hier wird kein Gerät freigeschaltet. <a href="/vorschau-beenden">Vorschau beenden</a></p>';
 const FAS_TTL = 15 * 60;            // so lange darf die Anmeldung dauern
 const NETWORK = (env) => env.WLAN_NAME || 'NLS Büro';
 const VALIDITY = (env) => env.WLAN_GUELTIG || '8 Stunden';   // nur Anzeige – die echte Dauer ist „sessiontimeout“ in openNDS
@@ -104,20 +111,20 @@ const kicker = (text, warn) => `<span class="kicker"><i${warn ? ' class="warn"' 
 
 const pages = {
   /** Gerät ist im WLAN, aber noch niemand angemeldet */
-  signIn: (env) => page('Anmelden', `<section>${kicker(`WLAN ${NETWORK(env)}`, true)}<h1>Ins WLAN nur mit NLS Konto.</h1>
+  signIn: (env, preview) => page('Anmelden', `<section>${kicker(`WLAN ${NETWORK(env)}`, true)}<h1>Ins WLAN nur mit NLS Konto.</h1>
 <p class="lead">Dein Gerät ist mit <b>${esc(NETWORK(env))}</b> verbunden. Ins Internet geht es erst, wenn du dich anmeldest.</p></section>
-<section class="glass card stack"><a class="btn" href="/auth/login">Mit NLS Konto anmelden</a>
+<section class="glass card stack"><a class="btn" href="/auth/login">Mit NLS Konto anmelden</a>${preview ? '<a class="btn ghost" href="/vorschau-weiter">Vorschau: ohne Anmeldung weiter</a>' : ''}
 <p class="small">Noch keinen Zugang? Nach der Anmeldung kannst du ihn im NLS Konto anfragen.</p></section>`),
 
   /** Angemeldet – Gerät freischalten */
-  confirm: (env, user, fas) => page('Freischalten', `<section>${kicker('Angemeldet')}<h1>Hallo ${esc(user.firstName || user.name)}.</h1>
+  confirm: (env, user, fas, preview) => page('Freischalten', `<section>${kicker('Angemeldet')}<h1>Hallo ${esc(user.firstName || user.name)}.</h1>
 <p class="lead">Ein Tippen noch, dann ist dieses Gerät für <b>${esc(VALIDITY(env))}</b> online.</p></section>
 <section class="glass card"><h2>Dieses Gerät</h2><div class="rows">
 <div><span>Netzwerk</span><b>${esc(NETWORK(env))}</b></div><div><span>Angemeldet als</span><b>${esc(user.name)}</b></div>
 ${fas.clientmac ? `<div><span>Geräteadresse</span><b>${esc(fas.clientmac)}</b></div>` : ''}</div></section>
 <form method="post" action="/verbinden" class="stack"><button class="btn" type="submit">Gerät freischalten</button>
 <a class="btn ghost" href="/auth/logout">Anderes Konto</a></form>
-<p class="small">Mit der Freischaltung akzeptierst du die Hausregeln des NLS-WLANs. Alle Freischaltungen werden mit deinem Namen protokolliert.</p>`),
+<p class="small">Mit der Freischaltung akzeptierst du die Hausregeln des NLS-WLANs. Alle Freischaltungen werden mit deinem Namen protokolliert.</p>${preview ? previewNote : ''}`),
 
   /** Seite außerhalb des Büro-WLANs aufgerufen (openNDS hat kein Gerät geschickt) */
   notInWifi: (env) => page('Nur im Büro-WLAN', `<section>${kicker('Nicht im NLS-WLAN', true)}<h1>Diese Seite gibt es nur im Büro.</h1>
@@ -134,7 +141,7 @@ ${fas.clientmac ? `<div><span>Geräteadresse</span><b>${esc(fas.clientmac)}</b><
   expired: (env) => page('Abgelaufen', `<section>${kicker('Neu starten', true)}<h1>Das hat zu lange gedauert.</h1>
 <p class="lead">Aus Sicherheitsgründen muss die Freischaltung innerhalb von 15 Minuten passieren. Trenne das WLAN kurz und verbinde dich neu – oder öffne <b>neverssl.com</b>.</p></section>`, { status: 400 }),
 
-  online: (env, user) => page('Online', `<section>${kicker(`Verbunden mit ${NETWORK(env)}`)}<h1>Du bist online.</h1>
+  online: (env, user, preview) => page('Online', `<section>${kicker(`Verbunden mit ${NETWORK(env)}`)}<h1>Du bist online.</h1>
 <p class="lead">Viel Spaß! Bitte halte dich an die drei Hausregeln.</p></section>
 <section class="glass card"><h2>Dein Zugang</h2><div class="rows">
 <div><span>Netzwerk</span><b>${esc(NETWORK(env))}</b></div>${user ? `<div><span>Angemeldet als</span><b>${esc(user.name)}</b></div>` : ''}
@@ -147,7 +154,7 @@ ${fas.clientmac ? `<div><span>Geräteadresse</span><b>${esc(fas.clientmac)}</b><
 <a class="tile" href="https://radio.nextlvlstudios.de/"><img src="https://nextlvlstudios.de/assets/apps/radio.png" alt="">Radio</a>
 <a class="tile" href="https://my.nextlvlstudios.de/"><img src="https://nextlvlstudios.de/assets/apps/mynls.png" alt="">My NLS</a>
 <a class="tile" href="https://unterwegs.nextlvlstudios.de/"><img src="https://nextlvlstudios.de/assets/apps/unterwegs.png" alt="">Unterwegs</a></div></section>
-<a class="btn" href="https://nextlvlstudios.de/">Weiter zu nextlvlstudios.de</a>`),
+<a class="btn" href="https://nextlvlstudios.de/">Weiter zu nextlvlstudios.de</a>${preview ? previewNote : ''}`),
 
   // für auth.mjs
   error: (title, text, cookies) => page(title, `<section>${kicker('Anmeldung', true)}<h1>${esc(title)}</h1><p class="lead">${esc(text)}</p></section>
@@ -172,16 +179,28 @@ export default {
     if (url.protocol === 'http:' && ORIGIN(env).startsWith('https://')) return Response.redirect(ORIGIN(env) + url.pathname + url.search, 302);
 
     if (url.pathname.startsWith('/auth/') && !env.SESSION_SECRET) return pages.notReady();
+    // Privater Vorschau-Link
+    if (env.PREVIEW_PATH && url.pathname.replace(/\/$/, '') === '/' + env.PREVIEW_PATH) {
+      const token = await seal(env, { p: 1, exp: Math.floor(Date.now() / 1000) + PREVIEW_TTL });
+      return new Response(null, { status: 302, headers: { location: '/', 'set-cookie': setCookie(env, PREVIEW_COOKIE, token, PREVIEW_TTL), 'cache-control': 'no-store', ...SECURITY } });
+    }
+    if (url.pathname === '/vorschau-beenden') {
+      return new Response(null, { status: 302, headers: { location: '/', 'set-cookie': setCookie(env, PREVIEW_COOKIE, '', 0), 'cache-control': 'no-store' } });
+    }
+    const preview = env.PREVIEW_PATH ? !!(await open(env, cookie(request, PREVIEW_COOKIE)).catch(() => null)) : false;
+
     const authRes = await auth.handle(request, env, url, pages);
     if (authRes) return authRes;
     const user = await auth.user(request, env);
 
-    if (url.pathname === '/online') return user ? pages.online(env, user) : pages.notInWifi(env);
+    if (url.pathname === '/online') return user || preview ? pages.online(env, user || DEMO_USER, preview) : pages.notInWifi(env);
+    if (url.pathname === '/vorschau-weiter' && preview) return pages.confirm(env, user || DEMO_USER, DEMO_FAS, true);
 
     if (url.pathname === '/verbinden') {
       if (request.method !== 'POST') return Response.redirect(ORIGIN(env) + '/', 302);
       const held = await open(env, cookie(request, FAS_COOKIE));
       const fas = held && parseFas(held.f);
+      if (!fas && preview) return Response.redirect(ORIGIN(env) + '/online', 303);
       if (!fas) return pages.expired(env);
       if (!user) return pages.signIn(env);
       if (!env.FAS_KEY) return pages.notReady();
@@ -203,6 +222,7 @@ export default {
       }
       const held = await open(env, cookie(request, FAS_COOKIE));
       const fas = held && parseFas(held.f);
+      if (!fas && preview) return user ? pages.confirm(env, user, DEMO_FAS, true) : pages.signIn(env, true);
       if (!fas) return pages.notInWifi(env);
       return user ? pages.confirm(env, user, fas) : pages.signIn(env);
     }
