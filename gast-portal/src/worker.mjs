@@ -5,7 +5,8 @@
 //
 //   /                         neutrale Seite „Du bist online.“
 //   /<kunde>                  Willkommensseite des Kunden (Daten in kunden.mjs)
-//   /<kunde>/vorschaltbild    Bild für die FRITZ!-Vorschaltseite (1200 × 630, per tools/vorschaltbild.mjs als PNG)
+//   /<kunde>/vorschaltbild    Bild für die FRITZ!-Vorschaltseite (1200 × 630, per tools/vorschaltbild.mjs)
+//   /<kunde>/vorschaltlogo    quadratisches Logo für die Vorschaltseite (600 × 600, per tools/vorschaltbild.mjs <kunde> logo)
 
 import { KUNDEN } from './kunden.mjs';
 import { NULL_FONT } from './font.mjs';
@@ -152,6 +153,22 @@ p{font-size:32px;line-height:1.4;color:rgba(23,22,22,.7);position:relative;max-w
 </body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', ...SECURITY } });
 }
 
+/** Quadratisches Logo für die FRITZ!-Vorschaltseite (600 × 600) */
+function vorschaltlogo(k) {
+  const accent = safeColor(k.akzent);
+  return new Response(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>
+@font-face{font-family:"Null";src:url(/assets/null.otf) format("opentype");unicode-range:U+0020,U+0030-0039,U+0041-005A,U+0061-007A,U+00C0-00FF}
+*{margin:0;box-sizing:border-box}html,body{width:600px;height:600px;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;background:linear-gradient(160deg,#FEF8F8,#F1E8E5);color:#171616;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+.b{position:absolute;border-radius:50%;filter:blur(90px)}.b1{width:420px;height:420px;background:${accent || '#171616'};opacity:.1;top:-180px;right:-140px}.b2{width:380px;height:380px;background:#A08670;opacity:.24;bottom:-200px;left:-120px}
+.mono{width:230px;height:230px;border-radius:62px;background:${accent || '#171616'};color:#fff;display:grid;place-items:center;font-family:"Null",sans-serif;font-size:108px;position:relative;box-shadow:0 30px 60px rgba(23,22,22,.28)}
+.n{font-family:"Null",sans-serif;font-size:46px;line-height:1.05;margin-top:42px;position:relative}
+.k{font-size:20px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,22,22,.5);margin-top:14px;position:relative}
+</style></head><body><div class="b b1"></div><div class="b b2"></div>
+<div class="mono">${initials(k)}</div><div class="n">${esc(k.name)}</div><div class="k">Gast-WLAN${k.ort ? ` · ${esc(k.ort)}` : ''}</div>
+</body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', ...SECURITY } });
+}
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
@@ -161,6 +178,7 @@ export default {
     const [slug, sub] = url.pathname.replace(/^\/+|\/+$/g, '').toLowerCase().split('/');
     const kunde = slug && Object.hasOwn(KUNDEN, slug) ? KUNDEN[slug] : null;
     if (kunde && sub === 'vorschaltbild') return vorschaltbild(kunde);
+    if (kunde && sub === 'vorschaltlogo') return vorschaltlogo(kunde);
     return kunde ? kundenSeite(kunde) : neutraleSeite();
   },
 };

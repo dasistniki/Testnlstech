@@ -39,7 +39,8 @@ Menünamen wie in der **FRITZ!Box 7530 AX** (aktuelles FRITZ!OS); bei anderen Mo
 3. **Weitere Einstellungen**
    - ☑ **Vorschaltseite anzeigen**
    - ☑ **Anmeldung am Gastzugang/Hotspot nur nach Zustimmung zu den Nutzungsbedingungen gestatten**
-   - **Bild hinzufügen:** `vorschaltbild-<kunde>.jpg` (aus `npm run bild -- <kunde>`)
+   - **Bild hinzufügen:** `vorschaltbild-<kunde>.jpg` (Querformat, `npm run bild -- <kunde>`) oder
+     `vorschaltlogo-<kunde>.jpg` (quadratisch, `npm run bild -- <kunde> logo`) – je nachdem, was in der Box besser aussieht
    - **Text hinzufügen:** Begrüßung + Nutzungsbedingungen (Vorlage unten)
    - ☑ **Nach der Anmeldung am Gastzugang/Hotspot die WLAN-Gäste auf die folgende Webseite leiten** →
      **Webseite:** `https://gast.nextlvlstudios.de/<kunde>`
@@ -75,5 +76,6 @@ Menünamen wie in der **FRITZ!Box 7530 AX** (aktuelles FRITZ!OS); bei anderen Mo
 | `/` | neutrale Seite „Du bist online.“ (auch für unbekannte Schlüssel) |
 | `/<kunde>` | Willkommensseite des Kunden |
 | `/<kunde>/vorschaltbild` | Vorlage für das Bild der FRITZ!-Vorschaltseite (1200 × 630) |
+| `/<kunde>/vorschaltlogo` | quadratisches Logo für die Vorschaltseite (600 × 600) |
 
 Alle Seiten haben `noindex`, die Kundenliste ist nicht öffentlich abrufbar.
