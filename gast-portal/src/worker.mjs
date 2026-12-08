@@ -139,9 +139,9 @@ h1 .w>span{display:inline-block;animation:wordup .8s cubic-bezier(.2,.9,.2,1) bo
 .wx .d{font-size:13px;color:var(--muted);margin-top:6px;white-space:nowrap}.wx .m{font-size:12px;color:var(--faint);margin-top:2px;white-space:nowrap;word-spacing:2px}
 .news{list-style:none;display:flex;flex-direction:column}
 .news li+li{border-top:1px solid var(--line)}
-.news a{display:block;padding:11px 2px;text-decoration:none;color:var(--text)}
-.news b{display:block;font-size:14.5px;line-height:1.35;font-weight:650}
-.news span{display:block;font-size:12px;color:var(--faint);margin-top:3px}
+.news a{display:flex;align-items:baseline;gap:10px;padding:9px 2px;text-decoration:none;color:var(--text)}
+.news b{flex:1;min-width:0;font-size:13.5px;line-height:1.3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news span{flex:none;font-size:11.5px;color:var(--faint)}
 .src{font-size:11.5px;font-weight:700;color:var(--faint)}
 .sk{display:block;height:11px;border-radius:6px;margin:7px 0;background:linear-gradient(90deg,var(--line),color-mix(in srgb,var(--line) 40%,transparent),var(--line));background-size:200% 100%;animation:shimmer 1.3s linear infinite}
 @keyframes shimmer{to{background-position:-200% 0}}
@@ -255,11 +255,10 @@ ${ort ? '<div class="wx" id="wx"><span class="sk" style="width:40px;height:30px;
 }
 
 const NEWS_KARTE = `<section class="glass card"><div class="place"><h2>Nachrichten</h2><span class="src">tagesschau</span></div>
-<ul class="news" id="news"><li><span class="sk" style="width:92%"></span><span class="sk" style="width:60%"></span></li><li><span class="sk" style="width:85%"></span><span class="sk" style="width:50%"></span></li><li><span class="sk" style="width:90%"></span><span class="sk" style="width:55%"></span></li></ul></section>`;
+<ul class="news" id="news"><li><span class="sk" style="width:90%"></span></li><li><span class="sk" style="width:80%"></span></li><li><span class="sk" style="width:86%"></span></li></ul></section>`;
 
 function kundenSeite(k, slug, ua) {
   const accent = safeColor(k.akzent);
-  const regeln = k.hinweise || REGELN[k.typ] || REGELN.privat;
   const infos = [...(k.wlan ? [{ label: 'Netzwerk', wert: k.wlan }] : []), ...(k.infos || [])];
   const partner = `Du bist im Gast-WLAN von <b>${esc(k.name)}</b>, einem Partner von Next Level Studios. Eine Anmeldung mit dem NLS Konto ist hier nicht nötig – und auch nicht gültig.`;
   return html(`Gast-WLAN · ${k.name}`, `
@@ -268,7 +267,6 @@ ${willkommen(geraet(ua), partner)}
 ${liveKarte(k.ort || null)}
 ${NEWS_KARTE}
 ${infos.length ? `<section class="glass card"><h2>Gut zu wissen</h2><div class="rows">${infos.map((i) => `<div><span>${esc(i.label)}</span><b>${esc(i.wert)}</b></div>`).join('')}</div></section>` : ''}
-<section class="glass card"><h2>${k.typ === 'unternehmen' ? 'Hausregeln' : 'Kurz & wichtig'}</h2><ul class="rules">${regeln.map((r) => `<li><em>${esc(r.icon)}</em><span><b>${esc(r.titel)}</b> ${esc(r.text)}</span></li>`).join('')}</ul></section>
 ${k.links?.length ? `<section class="glass card"><h2>Für dich</h2><div class="tiles">${k.links.slice(0, 6).map((l) => `<a class="tile" href="${esc(safeUrl(l.url))}"><span>${esc(l.icon || '🔗')}</span>${esc(l.titel)}</a>`).join('')}</div></section>` : ''}
 ${k.kontakt ? `<section class="glass card contact"><h2>${esc(k.kontakt.titel || 'Fragen?')}</h2><p>${esc(k.kontakt.text)}</p></section>` : ''}
 ${LOSSURFEN}`, accent, 200, { mono: initials(k) }, `/${slug}/live`);
@@ -281,7 +279,6 @@ function neutraleSeite(ua) {
 ${willkommen(geraet(ua), partner)}
 ${liveKarte(null)}
 ${NEWS_KARTE}
-<section class="glass card"><h2>Kurz & wichtig</h2><ul class="rules">${REGELN.privat.slice(1).map((r) => `<li><em>${r.icon}</em><span><b>${r.titel}</b> ${r.text}</span></li>`).join('')}</ul></section>
 ${LOSSURFEN}`, null, 200, { mono: '<img src="/assets/logo.png" alt="">' }, '/live');
 }
 
@@ -320,11 +317,11 @@ const decode = (t) => String(t || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1
 async function nachrichten() {
   const r = await cached('https://www.tagesschau.de/index~rss2.xml', 600);
   const xml = await r.text();
-  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 5).map(([, it]) => ({
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, it]) => ({
     titel: decode(it.match(/<title>([\s\S]*?)<\/title>/)?.[1]),
     url: decode(it.match(/<link>([\s\S]*?)<\/link>/)?.[1]),
     zeit: decode(it.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1]),
-  })).filter((n) => n.titel && /^https:\/\/(www\.)?tagesschau\.de\//.test(n.url));
+  })).filter((n) => n.titel && /^https:\/\/(www\.)?tagesschau\.de\//.test(n.url)).slice(0, 3);
 }
 
 async function liveDaten(k) {
