@@ -33,7 +33,8 @@ Menünamen wie in der **FRITZ!Box 7530 AX** (aktuelles FRITZ!OS); bei anderen Mo
    - **öffentlicher WLAN-Hotspot** – für **Laden, Café, Praxis, Empfang**: ohne Schlüssel, offen für alle
      (kompatible Geräte verschlüsseln trotzdem per OWE). Hier ist die Vorschaltseite besonders wichtig.
 2. **WLAN-Zugang für Gastzugang/Hotspot**
-   - **Name des WLAN-Gastzugangs (SSID)** = Feld `wlan` in `kunden.mjs` (exakt gleich schreiben)
+   - **Name des WLAN-Gastzugangs (SSID)** – bleibt, wie er ist. Steht er auch in `kunden.mjs` (`wlan`), exakt gleich schreiben;
+     ohne `wlan` zeigt die Seite einfach „Mit dem Gast-WLAN verbunden“.
    - **Verschlüsselung:** WPA2 + WPA3 · **WLAN-Netzwerkschlüssel:** mind. 12 Zeichen (nur beim privaten Gastzugang)
 3. **Weitere Einstellungen**
    - ☑ **Vorschaltseite anzeigen**

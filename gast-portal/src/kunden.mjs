@@ -9,7 +9,7 @@
 // Felder:
 //   typ        'privat' | 'unternehmen'   – bestimmt Standardtexte und Hausregeln
 //   name       Wer lädt ein? („Familie Müller“, „Muster GmbH“)
-//   wlan       Name des Gast-WLANs (SSID)
+//   wlan       optional: Name des Gast-WLANs (SSID) – weglassen, wenn der Name in der Box bleiben soll
 //   gruss      optional: eigener Begrüßungstext
 //   hinweise   optional: eigene Hausregeln [{ icon, titel, text }] – sonst Standard je Typ
 //   infos      optional: Zeilen in der Karte „Gut zu wissen“ [{ label, wert }]
@@ -24,7 +24,6 @@ export const KUNDEN = {
     typ: 'privat',
     name: 'Jürgen Heidekrüger',
     ort: 'Steinloge',
-    wlan: 'Heidekrüger Gäste',
     gruss: 'Schön, dass du da bist! Das WLAN gehört dir – fühl dich wie zu Hause.',
   },
 

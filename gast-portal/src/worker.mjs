@@ -72,11 +72,11 @@ function kundenSeite(k) {
   const gruss = k.gruss || (k.typ === 'unternehmen'
     ? `Willkommen bei ${k.name}. Du bist mit unserem Gast-WLAN verbunden – viel Erfolg bei deinem Termin!`
     : 'Schön, dass du da bist! Du bist jetzt mit dem Gast-WLAN verbunden.');
-  const infos = [{ label: 'Netzwerk', wert: k.wlan }, ...(k.infos || [])];
+  const infos = [...(k.wlan ? [{ label: 'Netzwerk', wert: k.wlan }] : []), ...(k.infos || [])];
   return html(`Gast-WLAN · ${k.name}`, `
 <div class="top"><div class="mono">${initials(k)}</div><div class="who">${esc(k.name)}<small>${k.typ === 'unternehmen' ? 'Gast-WLAN' : 'WLAN für Gäste'}${k.ort ? ` · ${esc(k.ort)}` : ''}</small></div></div>
-<section><span class="kicker"><i></i>Verbunden mit ${esc(k.wlan)}</span><h1>Du bist online.</h1><p class="lead">${esc(gruss)}</p></section>
-<section class="glass card"><h2>Gut zu wissen</h2><div class="rows">${infos.map((i) => `<div><span>${esc(i.label)}</span><b>${esc(i.wert)}</b></div>`).join('')}</div></section>
+<section><span class="kicker"><i></i>${k.wlan ? `Verbunden mit ${esc(k.wlan)}` : 'Mit dem Gast-WLAN verbunden'}</span><h1>Du bist online.</h1><p class="lead">${esc(gruss)}</p></section>
+${infos.length ? `<section class="glass card"><h2>Gut zu wissen</h2><div class="rows">${infos.map((i) => `<div><span>${esc(i.label)}</span><b>${esc(i.wert)}</b></div>`).join('')}</div></section>` : ''}
 <section class="glass card"><h2>${k.typ === 'unternehmen' ? 'Hausregeln' : 'Kurz & wichtig'}</h2><ul class="rules">${regeln.map((r) => `<li><em>${esc(r.icon)}</em><span><b>${esc(r.titel)}</b> ${esc(r.text)}</span></li>`).join('')}</ul></section>
 ${k.links?.length ? `<section class="glass card"><h2>Für dich</h2><div class="tiles">${k.links.slice(0, 6).map((l) => `<a class="tile" href="${esc(safeUrl(l.url))}"><span>${esc(l.icon || '🔗')}</span>${esc(l.titel)}</a>`).join('')}</div></section>` : ''}
 ${k.kontakt ? `<section class="glass card contact"><h2>${esc(k.kontakt.titel || 'Fragen?')}</h2><p>${esc(k.kontakt.text)}</p></section>` : ''}
@@ -104,7 +104,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",syste
 h1{font-family:"Null",sans-serif;font-weight:400;font-size:96px;line-height:1.02;margin:18px 0 22px;position:relative}
 p{font-size:32px;line-height:1.4;color:rgba(23,22,22,.7);position:relative;max-width:900px}
 </style></head><body><div class="b b1"></div><div class="b b2"></div>
-<div class="mono">${initials(k)}</div><div class="k">Gast-WLAN · ${esc(k.wlan)}</div>
+<div class="mono">${initials(k)}</div><div class="k">Gast-WLAN${k.wlan ? ` · ${esc(k.wlan)}` : ''}</div>
 <h1>Willkommen bei<br>${esc(k.name)}.</h1><p>Bitte bestätige unten die Nutzungsbedingungen – dann bist du sofort online.</p>
 </body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', ...SECURITY } });
 }
