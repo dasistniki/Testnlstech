@@ -110,85 +110,83 @@ button.btn{border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;t
 .finger{position:absolute;z-index:3;font-size:34px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));animation:tap 1.6s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
 @keyframes tap{0%,100%{transform:translate(10px,16px)}40%{transform:translate(0,0) scale(1)}50%{transform:translate(0,0) scale(.85)}62%{transform:translate(0,0) scale(1)}}
 .sheet .alt{font-size:12.5px;color:var(--faint);margin:2px 0 14px;line-height:1.5}
-/* ───── Intro / Ladebildschirm ───── */
+/* ───── Ladebildschirm – ruhig ───── */
 .js:not(.go) main{visibility:hidden}.js:not(.go) main *,.js:not(.go) main{animation-play-state:paused!important}
-.splash{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 40%,#2a2524 0%,#171616 55%,#0b0a0a 100%);color:#FEF8F8;
-clip-path:circle(150% at 50% 42%);transition:clip-path 1s cubic-bezier(.7,0,.15,1),opacity .35s .75s}
-.splash.out{clip-path:circle(0% at var(--cx,50%) var(--cy,42%));opacity:0}
-.sp{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .9s cubic-bezier(.7,0,.2,1),filter .9s}
-.splash.out .sp{transform:translate(var(--tx,0),var(--ty,0)) scale(.25);filter:blur(6px)}
-.sp{transition:transform 1s cubic-bezier(.7,0,.15,1),filter 1s}
-.sp-stage{position:relative;width:200px;height:200px;display:grid;place-items:center;margin-bottom:26px}
-.sp-ring{position:absolute;inset:40px;border-radius:50%;border:1.5px solid rgba(254,248,248,.35);animation:spring 2.4s cubic-bezier(.2,.6,.3,1) infinite}
-.sp-ring:nth-child(2){animation-delay:.8s}.sp-ring:nth-child(3){animation-delay:1.6s}
-@keyframes spring{0%{transform:scale(.6);opacity:0}15%{opacity:1}100%{transform:scale(2.1);opacity:0}}
-.sp-glow{position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle,${accent || '#A08670'}66,transparent 65%);filter:blur(18px);animation:breathe 2.4s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.2);opacity:.6}}
-.sp-mono{position:relative;width:112px;height:112px;border-radius:32px;display:grid;place-items:center;background:${accent || '#FEF8F8'};color:${accent ? '#fff' : '#171616'};font-family:"Null",sans-serif;font-size:50px;
-box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4);animation:monoin 1s cubic-bezier(.2,1.6,.35,1) .1s both}
+.splash{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:linear-gradient(180deg,var(--bg),var(--bg2));transition:opacity .6s ease,visibility .6s}
+.splash.out{opacity:0;visibility:hidden}
+.sp{display:flex;flex-direction:column;align-items:center;gap:22px;animation:spin .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spin{from{opacity:0;transform:scale(.94)}}
+.sp-mono{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-family:"Null",sans-serif;font-size:32px;box-shadow:0 14px 34px rgba(23,22,22,.18)}
 .sp-mono img{width:100%;height:100%;border-radius:inherit}
-@keyframes monoin{from{transform:scale(.2) rotate(-18deg);opacity:0}}
-.sp-wifi{position:absolute;top:-6px;right:-14px;width:54px;height:42px;fill:none;stroke:#30D158;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(48,209,88,.7))}
-.sp-wifi .w{opacity:.15;animation:wave 1.2s ease-in-out infinite}.sp-wifi .w2{animation-delay:.2s}.sp-wifi .w3{animation-delay:.4s}.sp-wifi circle{fill:#30D158;stroke:none}
-@keyframes wave{0%,100%{opacity:.15}40%,60%{opacity:1}}
-.sp-name{font-family:"Null",sans-serif;font-size:30px;line-height:1.05;max-width:300px;animation:rise .8s cubic-bezier(.2,.8,.2,1) .35s both}
-.sp-sub{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(254,248,248,.55);margin-top:10px;animation:rise .8s cubic-bezier(.2,.8,.2,1) .5s both}
-.sp-status{position:relative;height:22px;margin-top:26px;font-size:15px;font-weight:700;width:220px}
-.sp-status span{position:absolute;inset:0;transition:opacity .4s,transform .4s}.sp-status .s2{opacity:0;transform:translateY(10px);color:#30D158}
-.splash.done .s1{opacity:0;transform:translateY(-10px)}.splash.done .s2{opacity:1;transform:none}
-.sp-bar{width:180px;height:4px;border-radius:9px;background:rgba(254,248,248,.14);margin-top:12px;overflow:hidden}
-.sp-bar span{display:block;height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,#A08670,#FEF8F8,#30D158);transform-origin:left;animation:load 1.5s cubic-bezier(.6,0,.2,1) .2s both}
-@keyframes load{from{transform:scaleX(0)}}
-.sp-skip{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:rgba(254,248,248,.4);animation:rise .6s 1s both}
-/* ───── Seite: epischer Auftritt ───── */
+.sp-line{width:96px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.sp-line span{display:block;width:40%;height:100%;border-radius:2px;background:var(--text);animation:slide 1s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+/* ───── Seite ───── */
 h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-h1 .w>span{display:inline-block;animation:wordup .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.25s + var(--i) * .09s)}
-@keyframes wordup{from{transform:translateY(110%) rotate(6deg);opacity:0}}
-.glass.card{transform-origin:50% 0;animation:tilt .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes tilt{from{opacity:0;transform:perspective(800px) rotateX(-22deg) translateY(30px) scale(.96);filter:blur(4px)}}
-main>*:nth-child(3).glass{animation-delay:.55s}main>*:nth-child(4).glass{animation-delay:.7s}main>*:nth-child(5).glass{animation-delay:.85s}main>*:nth-child(6).glass{animation-delay:1s}
-.mono{animation:monoin .9s cubic-bezier(.2,1.6,.35,1) both}
-#go{position:relative;overflow:hidden;animation:rise .75s cubic-bezier(.2,.8,.2,1) 1s both}
-#go::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out 2s infinite}
-@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
-.ok{animation:pop .7s cubic-bezier(.2,1.6,.35,1) .1s both}.ok circle{animation-delay:.2s}.ok path{animation-delay:.75s}
-#fx{position:fixed;inset:0;z-index:5;pointer-events:none}
-.blob{transition:transform 1.2s}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ok circle,.ok path{stroke-dashoffset:0}.splash{display:none}}`;
+h1 .w>span{display:inline-block;animation:wordup .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.15s + var(--i) * .12s)}
+@keyframes wordup{from{transform:translateY(105%);opacity:0}}
+.partner{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--faint)}
+.partner svg{flex:none;width:15px;height:15px;margin-top:1px;stroke:currentColor;fill:none;stroke-width:1.8}
+.live{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:12px}
+.place{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.place h2{margin:0}.livedot{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.livedot i{width:6px;height:6px;border-radius:50%;background:#FF453A;animation:pulse-r 2s ease-out infinite}
+@keyframes pulse-r{0%{box-shadow:0 0 0 0 rgba(255,69,58,.5)}70%,100%{box-shadow:0 0 0 7px rgba(255,69,58,0)}}
+.clock{font-family:"Null",sans-serif;font-size:clamp(40px,12.5vw,54px);line-height:.95;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.clock small{font-family:-apple-system,system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--faint);margin-left:3px;letter-spacing:0}
+.date{font-size:13.5px;color:var(--muted);margin-top:8px}
+.wx{text-align:right}.wx .e{font-size:34px;line-height:1}.wx .t{font-family:"Null",sans-serif;font-size:38px;line-height:1;margin-top:4px}
+.wx .d{font-size:13px;color:var(--muted);margin-top:6px;white-space:nowrap}.wx .m{font-size:12px;color:var(--faint);margin-top:2px;white-space:nowrap;word-spacing:2px}
+.news{list-style:none;display:flex;flex-direction:column}
+.news li+li{border-top:1px solid var(--line)}
+.news a{display:block;padding:11px 2px;text-decoration:none;color:var(--text)}
+.news b{display:block;font-size:14.5px;line-height:1.35;font-weight:650}
+.news span{display:block;font-size:12px;color:var(--faint);margin-top:3px}
+.src{font-size:11.5px;font-weight:700;color:var(--faint)}
+.sk{display:block;height:11px;border-radius:6px;margin:7px 0;background:linear-gradient(90deg,var(--line),color-mix(in srgb,var(--line) 40%,transparent),var(--line));background-size:200% 100%;animation:shimmer 1.3s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.fadein{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.splash{display:none}}`;
 
 const words = (t) => esc(t).split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
 
-function html(title, body, accent, status = 200, intro = null) {
+/** Gerät aus dem User-Agent – der echte Gerätename ist für Webseiten nicht lesbar. */
+function geraet(ua = '') {
+  if (/iPad/.test(ua)) return 'iPad';
+  if (/iPhone/.test(ua)) return 'iPhone';
+  if (/Android/.test(ua)) { const m = ua.match(/Android [\d.]+; ([^;)]+)\)/); const n = m && m[1].trim(); return n && n !== 'K' && n.length < 30 ? n : 'Android-Gerät'; }
+  if (/Macintosh/.test(ua)) return 'Mac';
+  if (/Windows/.test(ua)) return 'Windows-PC';
+  if (/CrOS/.test(ua)) return 'Chromebook';
+  return 'Gerät';
+}
+
+function html(title, body, accent, status = 200, intro = null, live = null) {
   return new Response(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FEF8F8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171616" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="/assets/logo.png"><style>${CSS(accent)}</style>
 <script>document.documentElement.classList.add('js')</script></head>
 <body><div class="blob b1"></div><div class="blob b2"></div>
-${intro ? `<div class="splash" id="splash" aria-hidden="true"><div class="sp">
-<div class="sp-stage"><i class="sp-ring"></i><i class="sp-ring"></i><i class="sp-ring"></i><i class="sp-glow"></i>
-<div class="sp-mono">${intro.mono}<svg class="sp-wifi" viewBox="0 0 54 42"><path class="w w3" d="M4 16a33 33 0 0 1 46 0"/><path class="w w2" d="M12 25a21 21 0 0 1 30 0"/><path class="w" d="M20 33a9 9 0 0 1 14 0"/><circle cx="27" cy="38" r="3.5"/></svg></div></div>
-<div class="sp-name">${esc(intro.name)}</div><div class="sp-sub">Gast-WLAN</div>
-<div class="sp-status"><span class="s1">Verbinde …</span><span class="s2">✓ Verbunden</span></div><div class="sp-bar"><span></span></div>
-</div><div class="sp-skip">Tippen zum Überspringen</div></div>` : ''}
-<canvas id="fx"></canvas>
+${intro ? `<div class="splash" id="splash" aria-hidden="true"><div class="sp"><div class="sp-mono">${intro.mono}</div><div class="sp-line"><span></span></div></div></div>` : ''}
 <main>${body}
 <a class="by" href="https://nextlvlstudios.de/" target="_blank" rel="noopener"><img src="/assets/logo.png" alt=""><span>Gast-WLAN eingerichtet von <b>Next Level Studios</b></span></a>
 </main>
-<script>(()=>{const H=document.documentElement,sp=document.getElementById('splash'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const burst=()=>{if(calm)return;const ok=document.querySelector('.hero .ok');if(!ok)return;const c=document.getElementById('fx'),x=c.getContext('2d'),d=devicePixelRatio||1;
-c.width=innerWidth*d;c.height=innerHeight*d;x.scale(d,d);const r=ok.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-const col=['#30D158','#A08670','#FEF8F8','#6B5B4D','#FF9F0A',getComputedStyle(H).getPropertyValue('--accent').trim()||'#171616'];
-const P=Array.from({length:90},()=>{const a=Math.random()*Math.PI*2,v=3+Math.random()*7;return{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,s:2+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[Math.random()*col.length|0],q:Math.random()<.5}});
-const t0=performance.now();(function f(t){const k=(t-t0)/1600;x.clearRect(0,0,innerWidth,innerHeight);for(const p of P){p.vx*=.97;p.vy=p.vy*.97+.16;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
-x.save();x.globalAlpha=Math.max(0,1-k);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.q)x.fillRect(-p.s,-p.s/2,p.s*2,p.s);else{x.beginPath();x.arc(0,0,p.s/1.4,0,7);x.fill()}x.restore()}
-if(k<1)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0)};
-const go=()=>{if(H.classList.contains('go'))return;H.classList.add('go');setTimeout(burst,900)};
-if(!sp||calm||sessionStorage.getItem('nls-gast-intro')){sp&&sp.remove();go();return}
-sessionStorage.setItem('nls-gast-intro','1');let done=false;
-const end=()=>{if(done)return;done=true;sp.classList.add('done');setTimeout(()=>{const m=document.querySelector('.top .mono,.top img'),r=m.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,c=sp.querySelector('.sp-mono').getBoundingClientRect();sp.style.setProperty('--cx',cx+'px');sp.style.setProperty('--cy',cy+'px');sp.style.setProperty('--tx',(cx-c.left-c.width/2)+'px');sp.style.setProperty('--ty',(cy-c.top-c.height/2)+'px');requestAnimationFrame(()=>{sp.classList.add('out');setTimeout(go,350);setTimeout(()=>sp.remove(),1200)})},450)};
-setTimeout(end,1900);sp.addEventListener('click',end);
-addEventListener('pointermove',e=>{if(calm)return;const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;document.querySelector('.b1').style.translate=(dx*40)+'px '+(dy*40)+'px';document.querySelector('.b2').style.translate=(-dx*40)+'px '+(-dy*40)+'px'});
+<script>(()=>{const H=document.documentElement,sp=document.getElementById('splash'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,go=()=>H.classList.add('go');
+if(!sp||calm||sessionStorage.getItem('nls-gast-intro')){sp&&sp.remove();go()}else{sessionStorage.setItem('nls-gast-intro','1');setTimeout(()=>{sp.classList.add('out');go();setTimeout(()=>sp.remove(),700)},1000)}
+const dev=document.getElementById('dev');if(dev&&navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){navigator.userAgentData.getHighEntropyValues(['model']).then(v=>{if(v.model)dev.textContent=v.model}).catch(()=>{})}
+const ck=document.getElementById('clock'),dt=document.getElementById('date');
+const tick=()=>{if(!ck)return;const n=new Date(),o={timeZone:'Europe/Berlin'};const t=n.toLocaleTimeString('de-DE',{...o,hour:'2-digit',minute:'2-digit'}),sec=n.toLocaleTimeString('de-DE',{...o,second:'2-digit'}).padStart(2,'0');
+ck.innerHTML=t+'<small>'+sec+'</small>';dt.textContent=n.toLocaleDateString('de-DE',{...o,weekday:'long',day:'numeric',month:'long'})};tick();setInterval(tick,1000);
+const LIVE=${JSON.stringify(live)};if(!LIVE)return;
+const e=(t)=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ago=(d)=>{const m=Math.round((Date.now()-new Date(d))/60000);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':new Date(d).toLocaleDateString('de-DE')};
+const load=()=>fetch(LIVE,{cache:'no-store'}).then(r=>r.json()).then(d=>{const wx=document.getElementById('wx');
+if(wx&&d.wetter){const w=d.wetter;wx.innerHTML='<div class="e">'+e(w.emoji)+'</div><div class="t">'+Math.round(w.temp)+'°</div><div class="d">'+e(w.text)+'</div><div class="m">↑ '+Math.round(w.max)+'°  ↓ '+Math.round(w.min)+'°</div><div class="m">Wind '+Math.round(w.wind)+' km/h</div>';wx.classList.add('fadein')}
+else if(wx){wx.innerHTML=''}
+const nw=document.getElementById('news');if(nw&&d.news&&d.news.length){nw.innerHTML=d.news.map(n=>'<li><a href="'+e(n.url)+'" target="_blank" rel="noopener noreferrer"><b>'+e(n.titel)+'</b><span>'+e(ago(n.zeit))+'</span></a></li>').join('');nw.classList.add('fadein')}
+else if(nw){nw.closest('section').remove()}}).catch(()=>{});
+load();setInterval(load,600000);
 })();</script></body></html>`, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', ...SECURITY } });
 }
 
@@ -242,29 +240,97 @@ addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('re
 
 const initials = (k) => esc(k.kuerzel || k.name.replace(/^(Familie|Fam\.)\s+/i, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase());
 
-function kundenSeite(k) {
+const INFO_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>';
+
+function willkommen(device, partnerText) {
+  return `<section class="hero"><span class="kicker"><i></i>Online · Gast-WLAN</span>
+<h1><span class="w"><span style="--i:0">Willkommen,</span></span><br><span class="w"><span style="--i:1"><span id="dev">${esc(device)}</span>.</span></span></h1>
+<p class="partner">${INFO_ICON}<span>${partnerText}</span></p></section>`;
+}
+
+function liveKarte(ort) {
+  return `<section class="glass card"><div class="place"><h2>${ort ? esc(ort) : 'Jetzt'}</h2><span class="livedot"><i></i>Live</span></div>
+<div class="live"><div><div class="clock" id="clock">--:--</div><div class="date" id="date">&nbsp;</div></div>
+${ort ? '<div class="wx" id="wx"><span class="sk" style="width:40px;height:30px;margin-left:auto"></span><span class="sk" style="width:70px;height:26px;margin-left:auto"></span><span class="sk" style="width:90px;margin-left:auto"></span></div>' : ''}</div></section>`;
+}
+
+const NEWS_KARTE = `<section class="glass card"><div class="place"><h2>Nachrichten</h2><span class="src">tagesschau</span></div>
+<ul class="news" id="news"><li><span class="sk" style="width:92%"></span><span class="sk" style="width:60%"></span></li><li><span class="sk" style="width:85%"></span><span class="sk" style="width:50%"></span></li><li><span class="sk" style="width:90%"></span><span class="sk" style="width:55%"></span></li></ul></section>`;
+
+function kundenSeite(k, slug, ua) {
   const accent = safeColor(k.akzent);
   const regeln = k.hinweise || REGELN[k.typ] || REGELN.privat;
-  const gruss = k.gruss || (k.typ === 'unternehmen'
-    ? `Willkommen bei ${k.name}. Du bist mit unserem Gast-WLAN verbunden – viel Erfolg bei deinem Termin!`
-    : 'Schön, dass du da bist! Du bist jetzt mit dem Gast-WLAN verbunden.');
   const infos = [...(k.wlan ? [{ label: 'Netzwerk', wert: k.wlan }] : []), ...(k.infos || [])];
+  const partner = `Du bist im Gast-WLAN von <b>${esc(k.name)}</b>, einem Partner von Next Level Studios. Eine Anmeldung mit dem NLS Konto ist hier nicht nötig – und auch nicht gültig.`;
   return html(`Gast-WLAN · ${k.name}`, `
 <div class="top"><div class="mono">${initials(k)}</div><div class="who">${esc(k.name)}<small>${k.typ === 'unternehmen' ? 'Gast-WLAN' : 'WLAN für Gäste'}${k.ort ? ` · ${esc(k.ort)}` : ''}</small></div></div>
-<section class="hero"><div class="ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><span class="kicker"><i></i>${k.wlan ? `Verbunden mit ${esc(k.wlan)}` : 'Mit dem Gast-WLAN verbunden'}</span><h1>${words('Du bist online.')}</h1><p class="lead">${esc(gruss)}</p></section>
+${willkommen(geraet(ua), partner)}
+${liveKarte(k.ort || null)}
+${NEWS_KARTE}
 ${infos.length ? `<section class="glass card"><h2>Gut zu wissen</h2><div class="rows">${infos.map((i) => `<div><span>${esc(i.label)}</span><b>${esc(i.wert)}</b></div>`).join('')}</div></section>` : ''}
 <section class="glass card"><h2>${k.typ === 'unternehmen' ? 'Hausregeln' : 'Kurz & wichtig'}</h2><ul class="rules">${regeln.map((r) => `<li><em>${esc(r.icon)}</em><span><b>${esc(r.titel)}</b> ${esc(r.text)}</span></li>`).join('')}</ul></section>
 ${k.links?.length ? `<section class="glass card"><h2>Für dich</h2><div class="tiles">${k.links.slice(0, 6).map((l) => `<a class="tile" href="${esc(safeUrl(l.url))}"><span>${esc(l.icon || '🔗')}</span>${esc(l.titel)}</a>`).join('')}</div></section>` : ''}
 ${k.kontakt ? `<section class="glass card contact"><h2>${esc(k.kontakt.titel || 'Fragen?')}</h2><p>${esc(k.kontakt.text)}</p></section>` : ''}
-${LOSSURFEN}`, accent, 200, { mono: initials(k), name: k.name });
+${LOSSURFEN}`, accent, 200, { mono: initials(k) }, `/${slug}/live`);
 }
 
-function neutraleSeite() {
+function neutraleSeite(ua) {
+  const partner = 'Du bist im Gast-WLAN eines Partners von Next Level Studios. Eine Anmeldung mit dem NLS Konto ist hier nicht nötig – und auch nicht gültig.';
   return html('Gast-WLAN', `
 <div class="top"><img src="/assets/logo.png" alt="" style="width:52px;height:52px;border-radius:16px"><div class="who">Gast-WLAN<small>by Next Level Studios</small></div></div>
-<section class="hero"><div class="ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><span class="kicker"><i></i>Verbunden</span><h1>${words('Du bist online.')}</h1><p class="lead">Du hast die Nutzungsbedingungen bestätigt und kannst jetzt lossurfen. Viel Spaß!</p></section>
+${willkommen(geraet(ua), partner)}
+${liveKarte(null)}
+${NEWS_KARTE}
 <section class="glass card"><h2>Kurz & wichtig</h2><ul class="rules">${REGELN.privat.slice(1).map((r) => `<li><em>${r.icon}</em><span><b>${r.titel}</b> ${r.text}</span></li>`).join('')}</ul></section>
-${LOSSURFEN}`, null, 200, { mono: '<img src="/assets/logo.png" alt="">', name: 'Gast-WLAN' });
+${LOSSURFEN}`, null, 200, { mono: '<img src="/assets/logo.png" alt="">' }, '/live');
+}
+
+// ───────────── Live-Daten (Wetter: Open-Meteo, Nachrichten: tagesschau) ─────────────
+// Abgerufen vom Worker, nicht vom Gerät des Gastes – dessen Browser spricht nur mit gast.nextlvlstudios.de.
+
+const WMO = { 0: ['☀️', 'Klar'], 1: ['🌤️', 'Überwiegend klar'], 2: ['⛅', 'Teils bewölkt'], 3: ['☁️', 'Bewölkt'], 45: ['🌫️', 'Nebel'], 48: ['🌫️', 'Reifnebel'],
+  51: ['🌦️', 'Leichter Niesel'], 53: ['🌦️', 'Niesel'], 55: ['🌧️', 'Starker Niesel'], 56: ['🌧️', 'Gefrierender Niesel'], 57: ['🌧️', 'Gefrierender Niesel'],
+  61: ['🌦️', 'Leichter Regen'], 63: ['🌧️', 'Regen'], 65: ['🌧️', 'Starker Regen'], 66: ['🌧️', 'Gefrierender Regen'], 67: ['🌧️', 'Gefrierender Regen'],
+  71: ['🌨️', 'Leichter Schnee'], 73: ['🌨️', 'Schnee'], 75: ['❄️', 'Starker Schnee'], 77: ['🌨️', 'Schneegriesel'], 80: ['🌦️', 'Schauer'], 81: ['🌧️', 'Schauer'],
+  82: ['⛈️', 'Starke Schauer'], 85: ['🌨️', 'Schneeschauer'], 86: ['❄️', 'Starke Schneeschauer'], 95: ['⛈️', 'Gewitter'], 96: ['⛈️', 'Gewitter mit Hagel'], 99: ['⛈️', 'Gewitter mit Hagel'] };
+
+const cached = (url, ttl) => fetch(url, { cf: { cacheTtl: ttl, cacheEverything: true }, headers: { 'user-agent': 'nls-gast/1.0 (+https://nextlvlstudios.de)' } });
+
+async function ortKoordinaten(k) {
+  if (typeof k.lat === 'number' && typeof k.lon === 'number') return { lat: k.lat, lon: k.lon, name: k.ort };
+  if (!k.ort) return null;
+  const r = await cached(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(k.ort)}&count=1&language=de&countryCode=DE`, 86400);
+  const g = (await r.json()).results?.[0];
+  return g ? { lat: g.latitude, lon: g.longitude, name: g.name, region: g.admin1 } : null;
+}
+
+async function wetter(k) {
+  const o = await ortKoordinaten(k);
+  if (!o) return null;
+  const r = await cached(`https://api.open-meteo.com/v1/forecast?latitude=${o.lat}&longitude=${o.lon}&current=temperature_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin&forecast_days=1`, 600);
+  const d = await r.json();
+  const c = d.current; if (!c) return null;
+  let [emoji, text] = WMO[c.weather_code] || ['🌡️', 'Wetter'];
+  if (!c.is_day && c.weather_code <= 1) emoji = '🌙';
+  return { ort: o.name, region: o.region, temp: c.temperature_2m, code: c.weather_code, emoji, text, wind: c.wind_speed_10m, max: d.daily?.temperature_2m_max?.[0], min: d.daily?.temperature_2m_min?.[0] };
+}
+
+const decode = (t) => String(t || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+
+async function nachrichten() {
+  const r = await cached('https://www.tagesschau.de/index~rss2.xml', 600);
+  const xml = await r.text();
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 5).map(([, it]) => ({
+    titel: decode(it.match(/<title>([\s\S]*?)<\/title>/)?.[1]),
+    url: decode(it.match(/<link>([\s\S]*?)<\/link>/)?.[1]),
+    zeit: decode(it.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1]),
+  })).filter((n) => n.titel && /^https:\/\/(www\.)?tagesschau\.de\//.test(n.url));
+}
+
+async function liveDaten(k) {
+  const [w, n] = await Promise.allSettled([k ? wetter(k) : Promise.resolve(null), nachrichten()]);
+  return new Response(JSON.stringify({ wetter: w.status === 'fulfilled' ? w.value : null, news: n.status === 'fulfilled' ? n.value : [] }), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300', ...SECURITY } });
 }
 
 /** Bild für die FRITZ!-Vorschaltseite – feste Größe, wird per Screenshot zum PNG */
@@ -309,8 +375,11 @@ export default {
 
     const [slug, sub] = url.pathname.replace(/^\/+|\/+$/g, '').toLowerCase().split('/');
     const kunde = slug && Object.hasOwn(KUNDEN, slug) ? KUNDEN[slug] : null;
+    if (slug === 'live' && !sub) return liveDaten(null);
+    if (kunde && sub === 'live') return liveDaten(kunde);
     if (kunde && sub === 'vorschaltbild') return vorschaltbild(kunde);
     if (kunde && sub === 'vorschaltlogo') return vorschaltlogo(kunde);
-    return kunde ? kundenSeite(kunde) : neutraleSeite();
+    const ua = request.headers.get('user-agent') || '';
+    return kunde ? kundenSeite(kunde, slug, ua) : neutraleSeite(ua);
   },
 };
