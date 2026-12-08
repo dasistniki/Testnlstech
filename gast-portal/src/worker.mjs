@@ -52,7 +52,31 @@ h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:22px;text-decoration:none;color:var(--text);font-size:13px;font-weight:700;text-align:center;background:var(--glass-strong);border:1px solid var(--border)}.tile span{font-size:26px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;border-radius:99px;font-size:16px;font-weight:700;text-decoration:none;background:var(--accent);color:var(--on-accent);box-shadow:0 12px 30px rgba(23,22,22,.22),inset 0 1px 0 rgba(255,255,255,.18)}
 .contact p{font-size:15px;line-height:1.5;color:var(--muted)}
-.by{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;text-decoration:none;color:var(--faint);font-size:12.5px;font-weight:600}.by img{width:26px;height:26px;border-radius:7px}.by b{font-family:"Null",sans-serif;font-weight:400;font-size:15px;color:var(--muted);white-space:nowrap}.by img{flex:none}`;
+.by{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;text-decoration:none;color:var(--faint);font-size:12.5px;font-weight:600}.by img{width:26px;height:26px;border-radius:7px}.by b{font-family:"Null",sans-serif;font-weight:400;font-size:15px;color:var(--muted);white-space:nowrap}.by img{flex:none}
+/* Bewegung */
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98);filter:blur(6px)}}
+@keyframes drift1{50%{transform:translate(60px,80px) scale(1.12)}}@keyframes drift2{50%{transform:translate(-70px,-50px) scale(.92)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(48,209,88,.55)}70%{box-shadow:0 0 0 10px rgba(48,209,88,0)}100%{box-shadow:0 0 0 0 rgba(48,209,88,0)}}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0;transform:scale(.4)}60%{transform:scale(1.08)}}
+.b1{animation:drift1 26s ease-in-out infinite}.b2{animation:drift2 30s ease-in-out infinite}
+main>*{animation:rise .75s cubic-bezier(.2,.8,.2,1) both}
+main>*:nth-child(2){animation-delay:.08s}main>*:nth-child(3){animation-delay:.18s}main>*:nth-child(4){animation-delay:.28s}main>*:nth-child(5){animation-delay:.38s}main>*:nth-child(6){animation-delay:.48s}main>*:nth-child(7){animation-delay:.58s}main>*:nth-child(8){animation-delay:.68s}main>*:nth-child(n+9){animation-delay:.78s}
+.rules li{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}.rules li:nth-child(1){animation-delay:.45s}.rules li:nth-child(2){animation-delay:.55s}.rules li:nth-child(3){animation-delay:.65s}.rules li:nth-child(n+4){animation-delay:.75s}
+.tile{transition:transform .25s cubic-bezier(.25,.8,.25,1)}.tile:active{transform:scale(.95)}
+.kicker i{animation:pulse 2.2s ease-out 1s infinite}
+.hero{display:flex;flex-direction:column;align-items:flex-start}
+.ok{width:64px;height:64px;margin-bottom:16px;animation:pop .6s cubic-bezier(.2,1.5,.4,1) .2s both}
+.ok circle{fill:none;stroke:var(--ok);stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:draw .7s ease-out .35s forwards}
+.ok path{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s ease-out .95s forwards}
+button.btn{border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s}button.btn:active{transform:scale(.97)}
+/* Hinweis zum Schließen */
+.sheet{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .panel{width:100%;max-width:440px;padding:26px 22px 20px;border-radius:30px;background:var(--bg);border:1px solid var(--border);box-shadow:0 -10px 60px rgba(0,0,0,.25);transform:translateY(40px);transition:transform .45s cubic-bezier(.2,.9,.2,1);text-align:center}
+.sheet.on .panel{transform:none}
+.sheet .ok{margin:0 auto 12px}.sheet h3{font-family:"Null",sans-serif;font-weight:400;font-size:30px;line-height:1.05;margin-bottom:10px}
+.sheet p{font-size:15.5px;line-height:1.5;color:var(--muted);margin-bottom:6px}.sheet p b{color:var(--text)}.sheet .alt{font-size:13px;color:var(--faint);margin:8px 0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.ok circle,.ok path{stroke-dashoffset:0}}`;
 
 function html(title, body, accent, status = 200) {
   return new Response(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -63,6 +87,25 @@ function html(title, body, accent, status = 200) {
 <a class="by" href="https://nextlvlstudios.de/" target="_blank" rel="noopener"><img src="/assets/logo.png" alt=""><span>Gast-WLAN eingerichtet von <b>Next Level Studios</b></span></a>
 </main></body></html>`, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', ...SECURITY } });
 }
+
+// „Lossurfen“: Fenster schließen, wenn der Browser es erlaubt – sonst zeigen, wie man es schließt.
+// Kein Sprung auf fremde Seiten.
+const LOSSURFEN = `<button class="btn" id="go" type="button">Lossurfen</button>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t"><div class="panel">
+<div class="ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+<h3 id="sheet-t">Alles bereit.</h3><p id="sheet-how"></p><p class="alt">Danach kannst du ganz normal im Browser und in allen Apps surfen.</p>
+<button class="btn" id="sheet-ok" type="button">Verstanden</button></div></div>
+<script>(()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mac=/Macintosh/.test(ua)&&!ios,android=/Android/.test(ua),
+mini=(ios||mac)&&!ua.includes('Safari/');
+const how=mini?(mac?'Klicke oben rechts auf <b>„Fertig“</b> – das Fenster schließt sich.':'Tippe oben rechts auf <b>„Fertig“</b> – das Fenster schließt sich.')
+:ios?'Wechsle einfach in eine andere App oder schließe diesen Tab über das <b>Tab-Symbol</b> unten.'
+:android?'Tippe oben auf <b>✕</b> oder auf <b>Zurück</b> – oder wische diese Seite einfach weg.'
+:'Schließe einfach diesen <b>Tab</b> oder dieses <b>Fenster</b> (z. B. mit <b>Strg + W</b> bzw. <b>⌘ + W</b>).';
+const sheet=document.getElementById('sheet');document.getElementById('sheet-how').innerHTML=how;
+const show=()=>{sheet.classList.add('on');document.getElementById('sheet-ok').focus()},hide=()=>sheet.classList.remove('on');
+document.getElementById('go').addEventListener('click',()=>{try{window.close()}catch(e){}setTimeout(()=>{if(!document.hidden)show()},350)});
+document.getElementById('sheet-ok').addEventListener('click',hide);sheet.addEventListener('click',e=>{if(e.target===sheet)hide()});
+addEventListener('keydown',e=>{if(e.key==='Escape')hide()});})();</script>`;
 
 const initials = (k) => esc(k.kuerzel || k.name.replace(/^(Familie|Fam\.)\s+/i, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase());
 
@@ -75,20 +118,20 @@ function kundenSeite(k) {
   const infos = [...(k.wlan ? [{ label: 'Netzwerk', wert: k.wlan }] : []), ...(k.infos || [])];
   return html(`Gast-WLAN · ${k.name}`, `
 <div class="top"><div class="mono">${initials(k)}</div><div class="who">${esc(k.name)}<small>${k.typ === 'unternehmen' ? 'Gast-WLAN' : 'WLAN für Gäste'}${k.ort ? ` · ${esc(k.ort)}` : ''}</small></div></div>
-<section><span class="kicker"><i></i>${k.wlan ? `Verbunden mit ${esc(k.wlan)}` : 'Mit dem Gast-WLAN verbunden'}</span><h1>Du bist online.</h1><p class="lead">${esc(gruss)}</p></section>
+<section class="hero"><div class="ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><span class="kicker"><i></i>${k.wlan ? `Verbunden mit ${esc(k.wlan)}` : 'Mit dem Gast-WLAN verbunden'}</span><h1>Du bist online.</h1><p class="lead">${esc(gruss)}</p></section>
 ${infos.length ? `<section class="glass card"><h2>Gut zu wissen</h2><div class="rows">${infos.map((i) => `<div><span>${esc(i.label)}</span><b>${esc(i.wert)}</b></div>`).join('')}</div></section>` : ''}
 <section class="glass card"><h2>${k.typ === 'unternehmen' ? 'Hausregeln' : 'Kurz & wichtig'}</h2><ul class="rules">${regeln.map((r) => `<li><em>${esc(r.icon)}</em><span><b>${esc(r.titel)}</b> ${esc(r.text)}</span></li>`).join('')}</ul></section>
 ${k.links?.length ? `<section class="glass card"><h2>Für dich</h2><div class="tiles">${k.links.slice(0, 6).map((l) => `<a class="tile" href="${esc(safeUrl(l.url))}"><span>${esc(l.icon || '🔗')}</span>${esc(l.titel)}</a>`).join('')}</div></section>` : ''}
 ${k.kontakt ? `<section class="glass card contact"><h2>${esc(k.kontakt.titel || 'Fragen?')}</h2><p>${esc(k.kontakt.text)}</p></section>` : ''}
-<a class="btn" href="https://www.google.de/">Lossurfen</a>`, accent);
+${LOSSURFEN}`, accent);
 }
 
 function neutraleSeite() {
   return html('Gast-WLAN', `
 <div class="top"><img src="/assets/logo.png" alt="" style="width:52px;height:52px;border-radius:16px"><div class="who">Gast-WLAN<small>by Next Level Studios</small></div></div>
-<section><span class="kicker"><i></i>Verbunden</span><h1>Du bist online.</h1><p class="lead">Du hast die Nutzungsbedingungen bestätigt und kannst jetzt lossurfen. Viel Spaß!</p></section>
+<section class="hero"><div class="ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><span class="kicker"><i></i>Verbunden</span><h1>Du bist online.</h1><p class="lead">Du hast die Nutzungsbedingungen bestätigt und kannst jetzt lossurfen. Viel Spaß!</p></section>
 <section class="glass card"><h2>Kurz & wichtig</h2><ul class="rules">${REGELN.privat.slice(1).map((r) => `<li><em>${r.icon}</em><span><b>${r.titel}</b> ${r.text}</span></li>`).join('')}</ul></section>
-<a class="btn" href="https://www.google.de/">Lossurfen</a>`);
+${LOSSURFEN}`);
 }
 
 /** Bild für die FRITZ!-Vorschaltseite – feste Größe, wird per Screenshot zum PNG */
