@@ -244,7 +244,7 @@ const INFO_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" c
 
 function willkommen(device, partnerText) {
   return `<section class="hero"><span class="kicker"><i></i>Online · Gast-WLAN</span>
-<h1><span class="w"><span style="--i:0">Willkommen,</span></span><br><span class="w"><span style="--i:1"><span id="dev">${esc(device)}</span>.</span></span></h1>
+<h1><span class="w"><span style="--i:0">Willkommen.</span></span></h1>
 <p class="partner">${INFO_ICON}<span>${partnerText}</span></p></section>`;
 }
 
